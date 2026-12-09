@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Efiehub – Find rooms in Accra</title>
+<meta name="description" content="Search rooms in Accra by location, type and budget. Call or WhatsApp agents directly.">
+<meta name="theme-color" content="#1A1405">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Efiehub">
+<style>
+:root{--g:#DDB35C;--br:#6B4A12;--ink:#1A1405;--cr:#FBF6EA;--ln:#E7E0D0;--mu:#5C5440;--gd:#8A5F0B}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.5;padding-bottom:88px}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:#fffffff2;border-bottom:1px solid var(--ln);padding-top:env(safe-area-inset-top)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+.lg{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.3px}
+.lg img{height:36px;width:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid #CFC5AA;background:#fff;font-weight:600;cursor:pointer}
+.btn.dk{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.gd{background:var(--g);border-color:var(--g);color:var(--ink)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.05;letter-spacing:-1.5px;margin:40px 0 10px;max-width:720px}
+h1 em{font-style:normal;color:var(--gd)}
+.sub{color:var(--mu);font-size:18px;max-width:540px;margin:0 0 24px}
+.sr{background:var(--cr);border-radius:20px;padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.f{background:#fff;border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;font-size:12px;color:var(--mu);font-weight:600}
+.f select,.f input{border:0;padding:4px 0;font-size:16px;font-weight:500;background:transparent;color:var(--ink);min-height:28px}
+.sr .btn{min-height:56px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--ln);background:#fff;font-size:14px;cursor:pointer}
+.chip:hover{background:var(--cr)}
+.hd{display:flex;justify-content:space-between;align-items:baseline;margin:32px 0 16px}
+.hd h2{margin:0;font-size:26px;letter-spacing:-.5px}
+#cnt{color:var(--mu);font-size:14px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.card{border:1px solid var(--ln);border-radius:20px;overflow:hidden;background:#fff}
+.card>img,.card>video,.ph{width:100%;height:200px;object-fit:cover;display:block;background:var(--cr)}
+.ph{display:flex;align-items:center;justify-content:center}.ph img{height:70px;opacity:.9}
+.b{padding:16px;display:flex;flex-direction:column;gap:4px}
+.pr{font-size:24px;font-weight:700;letter-spacing:-.5px}.pr small{font-size:13px;font-weight:500;color:var(--mu)}
+.b h3{margin:0;font-size:16px}.loc,.ag{margin:0;font-size:14px;color:var(--mu)}
+.vf{background:#FBF3DF;color:var(--br);padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.empty{grid-column:1/-1;color:var(--mu);padding:24px;background:var(--cr);border-radius:16px}
+footer{color:var(--mu);font-size:13px;padding:40px 0}
+dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 24px));max-height:90vh;overflow:auto;color:var(--ink)}
+dialog::backdrop{background:#1A140588}
+.dc{padding:22px}.dc h2{margin:0 0 4px;font-size:22px}.dc p{color:var(--mu);margin:0 0 14px;font-size:14px}
+.x{float:right;width:44px;height:44px;margin:-12px -12px 0 0;border:0;background:none;font-size:26px;cursor:pointer}
+.tabs{display:flex;gap:6px;margin:0 0 14px}.tabs .btn{flex:1;padding:0 8px;min-height:40px;font-size:14px}
+.tabs .on{background:var(--ink);color:#fff;border-color:var(--ink)}
+ol{margin:0 0 12px;padding-left:20px}ol li{margin:8px 0}
+form{display:flex;flex-direction:column;gap:10px}
+form label{display:flex;flex-direction:column;font-size:13px;font-weight:600;color:var(--mu);gap:4px}
+form input,form select,form textarea{border:1px solid #CFC5AA;border-radius:10px;padding:10px 12px;font-size:16px;color:var(--ink);background:#fff}
+.mr{border:1px solid var(--ln);border-radius:12px;padding:12px;margin-bottom:8px;font-size:14px}.mr .act{margin-top:8px}.mr small{color:var(--mu)}
+.msg{font-size:14px;min-height:20px;color:#A32D2D;margin:0}.msg.ok{color:#2D6A2D}
+.note{background:var(--cr);border-radius:12px;padding:12px;font-size:14px;color:var(--mu)}
+#fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--g);font-weight:600;cursor:pointer;box-shadow:0 6px 20px #1A140540}
+#fab svg{width:20px;height:20px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="lg" href="./"><img src="logo.png" alt="">Efiehub</a>
+<button class="btn dk" id="agentBtn">For agents</button>
+</div></header>
+
+<main class="w">
+<h1>Find your next room in <em>Accra</em>.</h1>
+<p class="sub">Photos and videos from agents across the city. Pick an area, set your budget, then call or WhatsApp directly.</p>
+<div class="sr">
+<label class="f">Location<select id="a"></select></label>
+<label class="f">Room type<select id="t"></select></label>
+<label class="f">Max budget (GH₵ / month)<input id="bd" inputmode="numeric" placeholder="1,000"></label>
+<button class="btn gd" id="go">Search rooms</button>
+</div>
+<div class="chips" id="chips"></div>
+<div class="hd"><h2>Available rooms</h2><span id="cnt"></span></div>
+<div id="list"></div>
+<footer>© Efiehub. Never pay an agent before you have seen the room.</footer>
+</main>
+
+<button id="fab" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>Install app</button>
+
+<dialog id="ins"><div class="dc">
+<button class="x" aria-label="Close" data-c="ins">×</button>
+<h2>Install Efiehub</h2><p>Add Efiehub to your device to open it like a normal app.</p>
+<div class="tabs" role="tablist">
+<button class="btn" data-os="ios">iPhone</button><button class="btn" data-os="and">Android</button><button class="btn" data-os="pc">Laptop</button></div>
+<ol data-p="ios"><li>Open efiehub in <b>Safari</b>. Other browsers on iPhone can't install apps.</li><li>Tap the <b>Share</b> button (square with an arrow) at the bottom of the screen.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. The Efiehub icon now sits on your home screen.</li></ol>
+<ol data-p="and"><li>Open Efiehub in <b>Chrome</b>.</li><li>Tap the <b>⋮</b> menu in the top right.</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>).</li><li>Tap <b>Install</b> to confirm.</li></ol>
+<ol data-p="pc"><li>Open Efiehub in <b>Chrome</b> or <b>Edge</b>.</li><li>Click the <b>install icon</b> at the right end of the address bar (a screen with a small arrow).</li><li>No icon? Open the browser menu and choose <b>Install Efiehub</b> (Edge: <b>Apps</b> then <b>Install this site as an app</b>).</li><li>Click <b>Install</b>. On a Mac with Safari, use <b>File</b> then <b>Add to Dock</b>.</li></ol>
+<button class="btn gd" id="inow" hidden style="width:100%">Install now</button>
+</div></dialog>
+
+<dialog id="ag"><div class="dc">
+<button class="x" aria-label="Close" data-c="ag">×</button>
+<div id="off" hidden><h2>Agent accounts</h2><p>This demo is not connected to a database yet.</p><div class="note">Add your Firebase and Cloudinary keys at the top of the script in <b>index.html</b>, then agents can sign up and post rooms.</div></div>
+<div id="auth" hidden><h2>Agent account</h2><p>Log in or sign up to post rooms.</p>
+<div class="tabs"><button class="btn on" data-m="in">Log in</button><button class="btn" data-m="up">Sign up</button></div>
+<form id="af"><label id="nm" hidden>Full name<input name="name" autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password<input name="pw" type="password" minlength="6" required autocomplete="current-password"></label><p class="msg" id="am"></p><button class="btn dk" id="asub">Log in</button></form><button type="button" class="btn" id="fp" style="width:100%;margin-top:8px">Forgot password?</button></div>
+<div id="post" hidden><h2>Your agent account</h2><p id="who"></p>
+<div class="note" id="vb" hidden>Verify your email before posting. We sent a link to your inbox.<button type="button" class="btn dk" id="vr" style="margin-top:8px;width:100%">I've verified, continue</button><button type="button" class="btn" id="vs" style="margin-top:8px;width:100%">Resend email</button></div>
+<div class="tabs"><button class="btn on" data-v="new">Post</button><button class="btn" data-v="my">My rooms</button><button class="btn" data-v="pr">Profile</button></div>
+<form id="pf" data-vw="new"><label>Room type<select name="type" id="pt" required></select></label><label>Location<select name="area" id="pa" required></select></label><label>Price (GH₵ per month)<input name="price" inputmode="numeric" required></label><label>Phone number<input name="phone" type="tel" required placeholder="024 000 0000"></label><label>WhatsApp (optional)<input name="whatsapp" type="tel"></label><label>Photo or video<input name="file" type="file" accept="image/*,video/*"></label><p class="msg" id="pm"></p><button class="btn gd">Publish room</button></form>
+<div id="my" data-vw="my" hidden></div>
+<form id="prf" data-vw="pr" hidden><label>Full name<input name="name"></label><label>Agency name (optional)<input name="agency"></label><label>Phone number<input name="phone" type="tel"></label><label>WhatsApp number<input name="whatsapp" type="tel"></label><p class="msg" id="rm"></p><button class="btn gd">Save profile</button></form>
+<button class="btn" id="out" style="width:100%;margin-top:10px">Log out</button></div>
+</div></dialog>
+
+<script type="module">
+const CFG={
+firebase:{apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",projectId:"YOUR_PROJECT_ID",appId:"YOUR_APP_ID"},
+cloudinary:{cloudName:"YOUR_CLOUD_NAME",uploadPreset:"YOUR_UNSIGNED_PRESET"}
+};
+const LIVE=!CFG.firebase.apiKey.startsWith("YOUR");
+const AREAS=["East Legon","Madina","Kasoa","Osu","Tema","Dansoman","Lapaz","Spintex","Adenta","Achimota","Kasoa","Teshie","Haatso","Kanda"].filter((v,i,a)=>a.indexOf(v)===i).sort();
+const TYPES=["Single room","Chamber and hall","Self-contained","2-bedroom apartment","Store or shop"];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let rooms=[
+{type:"Self-contained",area:"Madina",price:900,agent:"Sample agent",phone:"0240000000",verified:true},
+{type:"Chamber and hall",area:"East Legon",price:1500,agent:"Sample agent",phone:"0240000000"},
+{type:"Single room",area:"Kasoa",price:600,agent:"Sample agent",phone:"0240000000"}];
+let fb={},user=null,prof={},unMy=null;
+const opts=(a,first)=>(first?`<option value="">${first}</option>`:'')+a.map(x=>`<option>${x}</option>`).join('');
+$('#a').innerHTML=opts(AREAS,'All of Accra');$('#t').innerHTML=opts(TYPES,'Any type');
+$('#pa').innerHTML=opts(AREAS);$('#pt').innerHTML=opts(TYPES);
+$('#chips').innerHTML=["East Legon","Madina","Kasoa","Osu","Tema"].map(a=>`<button class="chip" data-a="${a}">${a}</button>`).join('');
+function card(r){
+const m=r.media?(r.mediaType==='video'?`<video src="${esc(r.media)}" controls playsinline preload="metadata"></video>`:`<img src="${esc(r.media)}" alt="${esc(r.type)} in ${esc(r.area)}" loading="lazy">`):`<div class="ph"><img src="logo.png" alt=""></div>`;
+const wa=String(r.whatsapp||r.phone||'').replace(/\D/g,'').replace(/^0/,'233');
+return `<article class="card">${m}<div class="b"><div class="pr">GH₵ ${Number(r.price).toLocaleString()} <small>/ month</small></div><h3>${esc(r.type)}</h3><p class="loc">${esc(r.area)}, Accra</p><p class="ag">${esc(r.agent||'Agent')} ${r.verified?'<span class="vf">Verified</span>':''}</p><div class="act"><a class="btn" href="tel:${esc(r.phone)}">Call</a><a class="btn dk" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a></div></div></article>`}
+function show(){
+const a=$('#a').value,t=$('#t').value,b=+$('#bd').value.replace(/\D/g,'')||Infinity;
+const l=rooms.filter(r=>(!a||r.area===a)&&(!t||r.type===t)&&Number(r.price)<=b);
+$('#list').innerHTML=l.length?l.map(card).join(''):'<p class="empty">No rooms match yet. Try another area or a higher budget.</p>';
+$('#cnt').textContent=l.length+(l.length===1?' room':' rooms')}
+$('#go').onclick=show;$('#a').onchange=show;$('#t').onchange=show;$('#bd').oninput=show;
+$('#chips').onclick=e=>{const a=e.target.dataset.a;if(a){$('#a').value=a;show()}};
+show();
+
+$$('[data-c]').forEach(b=>b.onclick=()=>$('#'+b.dataset.c).close());
+const ua=navigator.userAgent;
+function os(k){$$('[data-os]').forEach(b=>b.classList.toggle('on',b.dataset.os===k));$$('[data-p]').forEach(o=>o.hidden=o.dataset.p!==k)}
+$$('[data-os]').forEach(b=>b.onclick=()=>os(b.dataset.os));
+$('#fab').onclick=()=>{os(/iPhone|iPad|iPod/.test(ua)?'ios':/Android/.test(ua)?'and':'pc');$('#ins').showModal()};
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#fab').hidden=true;
+let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#inow').hidden=false});
+$('#inow').onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$('#inow').hidden=true};
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+function authUI(){$('#off').hidden=LIVE;$('#auth').hidden=!LIVE||!!user;$('#post').hidden=!user;if(user){$('#vb').hidden=user.emailVerified;fillProf()}}
+$('#agentBtn').onclick=()=>{authUI();$('#ag').showModal()};
+let mode='in';
+$$('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$('[data-m]').forEach(x=>x.classList.toggle('on',x===b));$('#nm').hidden=mode!=='up';$('#asub').textContent=mode==='up'?'Create account':'Log in';$('#am').textContent=''});
+$('#af').onsubmit=async e=>{e.preventDefault();const d=new FormData(e.target),m=$('#am');m.textContent='';
+try{const A=fb.Au;
+if(mode==='up'){const c=await A.createUserWithEmailAndPassword(fb.auth,d.get('email'),d.get('pw'));await A.updateProfile(c.user,{displayName:d.get('name')||'Agent'});A.sendEmailVerification(c.user).catch(()=>{})}
+else await A.signInWithEmailAndPassword(fb.auth,d.get('email'),d.get('pw'));
+e.target.reset()}catch(x){m.textContent=String(x.code||x.message).replace('auth/','').replace(/-/g,' ')}};
+$('#out').onclick=()=>fb.Au.signOut(fb.auth);
+async function up(f){const fd=new FormData();fd.append('file',f);fd.append('upload_preset',CFG.cloudinary.uploadPreset);
+const r=await fetch(`https://api.cloudinary.com/v1_1/${CFG.cloudinary.cloudName}/auto/upload`,{method:'POST',body:fd});const j=await r.json();
+if(!j.secure_url)throw new Error(j.error?.message||'Upload failed');return{url:j.secure_url,type:j.resource_type}}
+$('#pf').onsubmit=async e=>{e.preventDefault();const d=new FormData(e.target),m=$('#pm');m.className='msg';m.textContent='Publishing…';
+try{if(!user.emailVerified)throw new Error('Verify your email first, then tap I\'ve verified.');let md={url:'',type:''};const f=d.get('file');if(f&&f.size)md=await up(f);
+await fb.F.addDoc(fb.F.collection(fb.db,'rooms'),{type:d.get('type'),area:d.get('area'),price:+String(d.get('price')).replace(/\D/g,''),phone:d.get('phone'),whatsapp:d.get('whatsapp')||'',media:md.url,mediaType:md.type,agent:prof.agency||user.displayName||'Agent',status:'available',uid:user.uid,createdAt:fb.F.serverTimestamp()});
+e.target.reset();fillProf();m.className='msg ok';m.textContent='Room published'}catch(x){m.textContent=x.message}};
+
+function fillProf(){if(!user)return;$('#who').textContent='Signed in as '+(prof.agency||user.displayName||user.email);
+const p=$('#prf').elements,f=$('#pf').elements;p.name.value=prof.name||user.displayName||'';p.agency.value=prof.agency||'';p.phone.value=prof.phone||'';p.whatsapp.value=prof.whatsapp||'';
+if(!f.phone.value)f.phone.value=prof.phone||'';if(!f.whatsapp.value)f.whatsapp.value=prof.whatsapp||''}
+function myRooms(l){l.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+$('#my').innerHTML=l.length?l.map(r=>{const rt=r.status==='rented';return `<div class="mr"><b>GH₵ ${Number(r.price).toLocaleString()}</b> ${esc(r.type)}<br><small>${esc(r.area)} · ${rt?'Rented (hidden)':'Live'}</small><div class="act"><button class="btn" data-id="${r.id}" data-k="st" data-s="${rt?'available':'rented'}">${rt?'Mark as available':'Mark as rented'}</button><button class="btn" data-id="${r.id}" data-k="del">Delete</button></div></div>`}).join(''):'<p class="note">You haven\'t posted a room yet.</p>'}
+$('#my').onclick=async e=>{const b=e.target.closest('button[data-id]');if(!b)return;const F=fb.F,ref=F.doc(fb.db,'rooms',b.dataset.id);
+try{if(b.dataset.k==='st')await F.updateDoc(ref,{status:b.dataset.s});else if(b.dataset.armed)await F.deleteDoc(ref);else{b.dataset.armed=1;b.textContent='Tap again to delete'}}catch(x){b.textContent='Failed, try again'}};
+$$('[data-v]').forEach(b=>b.onclick=()=>{$$('[data-v]').forEach(x=>x.classList.toggle('on',x===b));$$('[data-vw]').forEach(v=>v.hidden=v.dataset.vw!==b.dataset.v)});
+$('#prf').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),m=$('#rm');m.className='msg';m.textContent='';
+try{await fb.F.setDoc(fb.F.doc(fb.db,'agents',user.uid),d,{merge:true});await fb.Au.updateProfile(user,{displayName:d.name||user.displayName});prof={...prof,...d};fillProf();m.className='msg ok';m.textContent='Profile saved'}catch(x){m.textContent=x.message}};
+$('#fp').onclick=async()=>{const m=$('#am'),em=$('#af').elements.email.value;m.className='msg';if(!em){m.textContent='Enter your email above first';return}
+try{await fb.Au.sendPasswordResetEmail(fb.auth,em);m.className='msg ok';m.textContent='Reset link sent. Check your inbox.'}catch(x){m.textContent=String(x.code||x.message).replace('auth/','').replace(/-/g,' ')}};
+$('#vs').onclick=()=>fb.Au.sendEmailVerification(user).then(()=>{$('#vs').textContent='Sent. Check your inbox'}).catch(()=>{$('#vs').textContent='Wait a minute, then retry'});
+$('#vr').onclick=async()=>{await user.reload();authUI()};
+(async()=>{authUI();if(!LIVE)return;
+const V='10.12.2',u=n=>`https://www.gstatic.com/firebasejs/${V}/firebase-${n}.js`;
+const [A,Au,F]=await Promise.all([import(u('app')),import(u('auth')),import(u('firestore'))]);
+const app=A.initializeApp(CFG.firebase);fb={Au,F,auth:Au.getAuth(app),db:F.getFirestore(app)};
+Au.onAuthStateChanged(fb.auth,async x=>{user=x;prof={};if(unMy){unMy();unMy=null}$('#my').innerHTML='';authUI();if(!x)return;
+try{const g=await F.getDoc(F.doc(fb.db,'agents',x.uid));prof=g.exists()?g.data():{}}catch(e){}
+fillProf();unMy=F.onSnapshot(F.query(F.collection(fb.db,'rooms'),F.where('uid','==',x.uid)),q=>myRooms(q.docs.map(d=>({id:d.id,...d.data()}))))});
+F.onSnapshot(F.query(F.collection(fb.db,'rooms'),F.orderBy('createdAt','desc'),F.limit(60)),s=>{rooms=s.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.status!=='rented');show()})})();
+</script>
+</body>
+</html>
