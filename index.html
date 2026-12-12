@@ -111,7 +111,7 @@ form input,form select,form textarea{border:1px solid #CFC5AA;border-radius:10px
 <div id="post" hidden><h2>Your agent account</h2><p id="who"></p>
 <div class="note" id="vb" hidden>Verify your email before posting. We sent a link to your inbox.<button type="button" class="btn dk" id="vr" style="margin-top:8px;width:100%">I've verified, continue</button><button type="button" class="btn" id="vs" style="margin-top:8px;width:100%">Resend email</button></div>
 <div class="tabs"><button class="btn on" data-v="new">Post</button><button class="btn" data-v="my">My rooms</button><button class="btn" data-v="pr">Profile</button></div>
-<form id="pf" data-vw="new"><label>Room type<select name="type" id="pt" required></select></label><label>Location<select name="area" id="pa" required></select></label><label>Price (GH₵ per month)<input name="price" inputmode="numeric" required></label><label>Phone number<input name="phone" type="tel" required placeholder="024 000 0000"></label><label>WhatsApp (optional)<input name="whatsapp" type="tel"></label><label>Photo or video<input name="file" type="file" accept="image/*,video/*"></label><p class="msg" id="pm"></p><button class="btn gd">Publish room</button></form>
+<form id="pf" data-vw="new"><label>Room type<select name="type" id="pt" required></select></label><label>Location<select name="area" id="pa" required></select></label><label>Price (GH₵ per month)<input name="price" inputmode="numeric" required></label><label>Phone number<input name="phone" type="tel" required placeholder="024 000 0000"></label><label>WhatsApp (optional)<input name="whatsapp" type="tel"></label><label>Photo or video (video: 30 seconds max)<input name="file" type="file" accept="image/*,video/*"></label><p class="msg" id="pm"></p><button class="btn gd">Publish room</button></form>
 <div id="my" data-vw="my" hidden></div>
 <form id="prf" data-vw="pr" hidden><label>Full name<input name="name"></label><label>Agency name (optional)<input name="agency"></label><label>Phone number<input name="phone" type="tel"></label><label>WhatsApp number<input name="whatsapp" type="tel"></label><p class="msg" id="rm"></p><button class="btn gd">Save profile</button></form>
 <button class="btn" id="out" style="width:100%;margin-top:10px">Log out</button></div>
@@ -119,8 +119,8 @@ form input,form select,form textarea{border:1px solid #CFC5AA;border-radius:10px
 
 <script type="module">
 const CFG={
-firebase:{apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",projectId:"YOUR_PROJECT_ID",appId:"YOUR_APP_ID"},
-cloudinary:{cloudName:"YOUR_CLOUD_NAME",uploadPreset:"YOUR_UNSIGNED_PRESET"}
+firebase:{apiKey:"AIzaSyDOFi04PfQHfjNmPBtFS2PELDCP4HNAgtc",authDomain:"http://efiehub-ef63a.firebaseapp.com/",projectId:"efiehub-ef63a",appId:"1:211101336380:web:d967eb47f10f56a1ce1439"},
+cloudinary:{cloudName:" k3rr8atx",uploadPreset:"efiehub_rooms"}
 };
 const LIVE=!CFG.firebase.apiKey.startsWith("YOUR");
 const AREAS=["East Legon","Madina","Kasoa","Osu","Tema","Dansoman","Lapaz","Spintex","Adenta","Achimota","Kasoa","Teshie","Haatso","Kanda"].filter((v,i,a)=>a.indexOf(v)===i).sort();
@@ -169,11 +169,12 @@ if(mode==='up'){const c=await A.createUserWithEmailAndPassword(fb.auth,d.get('em
 else await A.signInWithEmailAndPassword(fb.auth,d.get('email'),d.get('pw'));
 e.target.reset()}catch(x){m.textContent=String(x.code||x.message).replace('auth/','').replace(/-/g,' ')}};
 $('#out').onclick=()=>fb.Au.signOut(fb.auth);
+const dur=f=>new Promise((ok,no)=>{const v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=()=>{URL.revokeObjectURL(v.src);ok(v.duration)};v.onerror=()=>no(new Error('Could not read this video. Try another file.'));v.src=URL.createObjectURL(f)});
 async function up(f){const fd=new FormData();fd.append('file',f);fd.append('upload_preset',CFG.cloudinary.uploadPreset);
 const r=await fetch(`https://api.cloudinary.com/v1_1/${CFG.cloudinary.cloudName}/auto/upload`,{method:'POST',body:fd});const j=await r.json();
 if(!j.secure_url)throw new Error(j.error?.message||'Upload failed');return{url:j.secure_url,type:j.resource_type}}
 $('#pf').onsubmit=async e=>{e.preventDefault();const d=new FormData(e.target),m=$('#pm');m.className='msg';m.textContent='Publishing…';
-try{if(!user.emailVerified)throw new Error('Verify your email first, then tap I\'ve verified.');let md={url:'',type:''};const f=d.get('file');if(f&&f.size)md=await up(f);
+try{if(!user.emailVerified)throw new Error('Verify your email first, then tap I\'ve verified.');let md={url:'',type:''};const f=d.get('file');if(f&&f.size){if(f.type.startsWith('video/')){if(f.size>60e6)throw new Error('Video is too large (60 MB max). Record in 1080p or trim it.');if(await dur(f)>31)throw new Error('Videos can be 30 seconds at most. Please trim yours.')}md=await up(f)}
 await fb.F.addDoc(fb.F.collection(fb.db,'rooms'),{type:d.get('type'),area:d.get('area'),price:+String(d.get('price')).replace(/\D/g,''),phone:d.get('phone'),whatsapp:d.get('whatsapp')||'',media:md.url,mediaType:md.type,agent:prof.agency||user.displayName||'Agent',status:'available',uid:user.uid,createdAt:fb.F.serverTimestamp()});
 e.target.reset();fillProf();m.className='msg ok';m.textContent='Room published'}catch(x){m.textContent=x.message}};
 
