@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Efiehub – Find rooms in Accra</title>
-<meta name="description" content="Search rooms in Accra by location, type and budget. Call or WhatsApp agents directly.">
+<meta name="description" content="Search rooms in Accra by location and room type. Call or WhatsApp agents directly.">
 <meta name="theme-color" content="#1A1405">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.png">
@@ -21,7 +21,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 header{position:sticky;top:0;z-index:5;background:#fffffff2;border-bottom:1px solid var(--ln);padding-top:env(safe-area-inset-top)}
 header .w{display:flex;align-items:center;justify-content:space-between;height:64px}
 .lg{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.3px}
-.lg img{height:36px;width:auto}
+.lg img{height:42px;width:42px;border-radius:10px;display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid #CFC5AA;background:#fff;font-weight:600;cursor:pointer}
 .btn.dk{background:var(--ink);color:#fff;border-color:var(--ink)}
 .btn.gd{background:var(--g);border-color:var(--g);color:var(--ink)}
@@ -41,8 +41,8 @@ h1 em{font-style:normal;color:var(--gd)}
 #cnt{color:var(--mu);font-size:14px}
 #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
 .card{border:1px solid var(--ln);border-radius:20px;overflow:hidden;background:#fff}
-.card>img,.card>video,.ph{width:100%;height:200px;object-fit:cover;display:block;background:var(--cr)}
-.ph{display:flex;align-items:center;justify-content:center}.ph img{height:70px;opacity:.9}
+.md{position:relative}.md>img,.md>video,.ph{width:100%;height:200px;object-fit:cover;display:block;background:var(--cr)}
+.ph{display:flex;align-items:center;justify-content:center}.ph img{height:76px;width:76px;border-radius:18px}
 .b{padding:16px;display:flex;flex-direction:column;gap:4px}
 .pr{font-size:24px;font-weight:700;letter-spacing:-.5px}.pr small{font-size:13px;font-weight:500;color:var(--mu)}
 .b h3{margin:0;font-size:16px}.loc,.ag{margin:0;font-size:14px;color:var(--mu)}
@@ -61,6 +61,22 @@ form{display:flex;flex-direction:column;gap:10px}
 form label{display:flex;flex-direction:column;font-size:13px;font-weight:600;color:var(--mu);gap:4px}
 form input,form select,form textarea{border:1px solid #CFC5AA;border-radius:10px;padding:10px 12px;font-size:16px;color:var(--ink);background:#fff}
 .mr{border:1px solid var(--ln);border-radius:12px;padding:12px;margin-bottom:8px;font-size:14px}.mr .act{margin-top:8px}.mr small{color:var(--mu)}
+.av{position:absolute;left:12px;top:12px;background:#1F6B3A;color:#fff;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px}.am{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.am span{background:var(--cr);color:var(--br);font-size:12px;padding:3px 10px;border-radius:999px}.ck{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ck label{flex-direction:row;align-items:center;gap:8px;font-weight:500;color:var(--ink)}.ck input{width:auto}
+header .btn{padding:0 12px;font-size:14px}
+#nb{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#C0392B;color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;padding:0 4px}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #DDB35C99}70%{box-shadow:0 0 0 14px #DDB35C00}100%{box-shadow:0 0 0 0 #DDB35C00}}
+h1,.sub,.sr,.chips{animation:up .6s ease backwards}.sub{animation-delay:.08s}.sr{animation-delay:.16s}.chips{animation-delay:.24s}
+.card{animation:up .5s ease backwards;transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px #1A140514}
+.card:nth-child(2){animation-delay:.07s}.card:nth-child(3){animation-delay:.14s}.card:nth-child(4){animation-delay:.21s}
+.md{overflow:hidden}.md>img,.md>video{transition:transform .5s}.card:hover .md>img{transform:scale(1.04)}
+.btn{transition:transform .15s,background .2s,box-shadow .2s}.btn:hover{transform:translateY(-1px)}.btn:active{transform:scale(.97)}
+.chip{transition:background .2s,transform .15s}.chip:hover{transform:translateY(-1px)}
+dialog[open]{animation:pop .25s ease}dialog[open]::backdrop{animation:fade .25s ease}
+#fab{animation:pulse 2.4s ease-out 3;transition:transform .2s}#fab:hover{transform:scale(1.05)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .msg{font-size:14px;min-height:20px;color:#A32D2D;margin:0}.msg.ok{color:#2D6A2D}
 .note{background:var(--cr);border-radius:12px;padding:12px;font-size:14px;color:var(--mu)}
 #fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--g);font-weight:600;cursor:pointer;box-shadow:0 6px 20px #1A140540}
@@ -70,17 +86,16 @@ form input,form select,form textarea{border:1px solid #CFC5AA;border-radius:10px
 </head>
 <body>
 <header><div class="w">
-<a class="lg" href="./"><img src="logo.png" alt="">Efiehub</a>
-<button class="btn dk" id="agentBtn">For agents</button>
+<a class="lg" href="./"><img src="icon-192.png" alt="">Efiehub</a>
+<div style="display:flex;gap:8px"><button class="btn" id="ctBtn">Contact us</button><button class="btn dk" id="agentBtn" aria-label="Agent account" style="position:relative;width:44px;padding:0;border-radius:50%"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span id="nb" hidden></span></button></div>
 </div></header>
 
 <main class="w">
 <h1>Find your next room in <em>Accra</em>.</h1>
-<p class="sub">Photos and videos from agents across the city. Pick an area, set your budget, then call or WhatsApp directly.</p>
+<p class="sub">Photos and videos from agents across the city. Pick an area and room type, then call or WhatsApp directly.</p>
 <div class="sr">
 <label class="f">Location<select id="a"></select></label>
 <label class="f">Room type<select id="t"></select></label>
-<label class="f">Max budget (GH₵ / month)<input id="bd" inputmode="numeric" placeholder="1,000"></label>
 <button class="btn gd" id="go">Search rooms</button>
 </div>
 <div class="chips" id="chips"></div>
@@ -102,6 +117,7 @@ form input,form select,form textarea{border:1px solid #CFC5AA;border-radius:10px
 <button class="btn gd" id="inow" hidden style="width:100%">Install now</button>
 </div></dialog>
 
+<dialog id="ct"><div class="dc"><button class="x" aria-label="Close" data-c="ct">×</button><h2>Contact us</h2><p>Questions, more rooms or featured listings? Reach us directly.</p><div class="act"><a class="btn" id="ctCall">Call</a><a class="btn dk" id="ctWa" target="_blank" rel="noopener">WhatsApp</a></div></div></dialog>
 <dialog id="ag"><div class="dc">
 <button class="x" aria-label="Close" data-c="ag">×</button>
 <div id="off" hidden><h2>Agent accounts</h2><p>This demo is not connected to a database yet.</p><div class="note">Add your Firebase and Cloudinary keys at the top of the script in <b>index.html</b>, then agents can sign up and post rooms.</div></div>
@@ -110,8 +126,9 @@ form input,form select,form textarea{border:1px solid #CFC5AA;border-radius:10px
 <form id="af"><label id="nm" hidden>Full name<input name="name" autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password<input name="pw" type="password" minlength="6" required autocomplete="current-password"></label><p class="msg" id="am"></p><button class="btn dk" id="asub">Log in</button></form><button type="button" class="btn" id="fp" style="width:100%;margin-top:8px">Forgot password?</button></div>
 <div id="post" hidden><h2>Your agent account</h2><p id="who"></p>
 <div class="note" id="vb" hidden>Verify your email before posting. We sent a link to your inbox.<button type="button" class="btn dk" id="vr" style="margin-top:8px;width:100%">I've verified, continue</button><button type="button" class="btn" id="vs" style="margin-top:8px;width:100%">Resend email</button></div>
+<div class="note" id="nt" hidden></div>
 <div class="tabs"><button class="btn on" data-v="new">Post</button><button class="btn" data-v="my">My rooms</button><button class="btn" data-v="pr">Profile</button></div>
-<form id="pf" data-vw="new"><label>Room type<select name="type" id="pt" required></select></label><label>Location<select name="area" id="pa" required></select></label><label>Price (GH₵ per month)<input name="price" inputmode="numeric" required></label><label>Phone number<input name="phone" type="tel" required placeholder="024 000 0000"></label><label>WhatsApp (optional)<input name="whatsapp" type="tel"></label><label>Photo or video (video: 30 seconds max)<input name="file" type="file" accept="image/*,video/*"></label><p class="msg" id="pm"></p><button class="btn gd">Publish room</button></form>
+<form id="pf" data-vw="new"><label>Room type<select name="type" id="pt" required></select></label><label>Location<select name="area" id="pa" required></select></label><label>Price (GH₵ per month)<input name="price" inputmode="numeric" required></label><div><div style="font-size:13px;font-weight:600;color:var(--mu);margin-bottom:6px">Amenities (tick all that apply)</div><div class="ck" id="ck"></div></div><label>Phone number<input name="phone" type="tel" required placeholder="024 000 0000"></label><label>WhatsApp (optional)<input name="whatsapp" type="tel"></label><label>Photo or video (video: 30 seconds max)<input name="file" type="file" accept="image/*,video/*"></label><p class="msg" id="pm"></p><button class="btn gd">Publish room</button></form>
 <div id="my" data-vw="my" hidden></div>
 <form id="prf" data-vw="pr" hidden><label>Full name<input name="name"></label><label>Agency name (optional)<input name="agency"></label><label>Phone number<input name="phone" type="tel"></label><label>WhatsApp number<input name="whatsapp" type="tel"></label><p class="msg" id="rm"></p><button class="btn gd">Save profile</button></form>
 <button class="btn" id="out" style="width:100%;margin-top:10px">Log out</button></div>
@@ -119,8 +136,9 @@ form input,form select,form textarea{border:1px solid #CFC5AA;border-radius:10px
 
 <script type="module">
 const CFG={
-firebase:{apiKey:"AIzaSyDOFi04PfQHfjNmPBtFS2PELDCP4HNAgtc",authDomain:"http://efiehub-ef63a.firebaseapp.com/",projectId:"efiehub-ef63a",appId:"1:211101336380:web:d967eb47f10f56a1ce1439"},
-cloudinary:{cloudName:" k3rr8atx",uploadPreset:"efiehub_rooms"}
+firebase:{apiKey:"AIzaSyDOFi04PfQHfjNmPBtFS2PELDCP4HNAgtc",authDomain:"efiehub-ef63a.firebaseapp.com",projectId:"efiehub-ef63a",appId:"1:211101336380:web:d967eb47f10f56a1ce1439"},
+cloudinary:{cloudName:"k3rr8atx",uploadPreset:"efiehub_rooms"},
+owner:{phone:"0240000000"}
 };
 const LIVE=!CFG.firebase.apiKey.startsWith("YOUR");
 const AREAS=["East Legon","Madina","Kasoa","Osu","Tema","Dansoman","Lapaz","Spintex","Adenta","Achimota","Kasoa","Teshie","Haatso","Kanda"].filter((v,i,a)=>a.indexOf(v)===i).sort();
@@ -131,21 +149,24 @@ let rooms=[
 {type:"Self-contained",area:"Madina",price:900,agent:"Sample agent",phone:"0240000000",verified:true},
 {type:"Chamber and hall",area:"East Legon",price:1500,agent:"Sample agent",phone:"0240000000"},
 {type:"Single room",area:"Kasoa",price:600,agent:"Sample agent",phone:"0240000000"}];
-let fb={},user=null,prof={},unMy=null;
+const FREE=3;let fb={},user=null,prof={},unMy=null,unNt=null,allow=FREE,myLive=0,latest=0;
 const opts=(a,first)=>(first?`<option value="">${first}</option>`:'')+a.map(x=>`<option>${x}</option>`).join('');
 $('#a').innerHTML=opts(AREAS,'All of Accra');$('#t').innerHTML=opts(TYPES,'Any type');
 $('#pa').innerHTML=opts(AREAS);$('#pt').innerHTML=opts(TYPES);
+const AMEN=['Water','Prepaid electricity','WiFi','Parking','Air conditioning','Fenced or gated','Security','Kitchen','Wardrobe','Tiled floor','Furnished','Balcony'];
+$('#ck').innerHTML=AMEN.map(x=>`<label><input type="checkbox" name="am" value="${x}">${x}</label>`).join('');
+const ph=CFG.owner.phone;$('#ctCall').href='tel:'+ph;$('#ctWa').href='https://wa.me/'+ph.replace(/\D/g,'').replace(/^0/,'233');$('#ctBtn').onclick=()=>$('#ct').showModal();
 $('#chips').innerHTML=["East Legon","Madina","Kasoa","Osu","Tema"].map(a=>`<button class="chip" data-a="${a}">${a}</button>`).join('');
 function card(r){
-const m=r.media?(r.mediaType==='video'?`<video src="${esc(r.media)}" controls playsinline preload="metadata"></video>`:`<img src="${esc(r.media)}" alt="${esc(r.type)} in ${esc(r.area)}" loading="lazy">`):`<div class="ph"><img src="logo.png" alt=""></div>`;
-const wa=String(r.whatsapp||r.phone||'').replace(/\D/g,'').replace(/^0/,'233');
-return `<article class="card">${m}<div class="b"><div class="pr">GH₵ ${Number(r.price).toLocaleString()} <small>/ month</small></div><h3>${esc(r.type)}</h3><p class="loc">${esc(r.area)}, Accra</p><p class="ag">${esc(r.agent||'Agent')} ${r.verified?'<span class="vf">Verified</span>':''}</p><div class="act"><a class="btn" href="tel:${esc(r.phone)}">Call</a><a class="btn dk" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a></div></div></article>`}
+const m=r.media?(r.mediaType==='video'?`<video src="${esc(r.media)}" controls playsinline preload="metadata"></video>`:`<img src="${esc(r.media)}" alt="${esc(r.type)} in ${esc(r.area)}" loading="lazy">`):`<div class="ph"><img src="icon-192.png" alt=""></div>`;
+const wa=String(r.whatsapp||r.phone||'').replace(/\D/g,'').replace(/^0/,'233');const am=(r.amenities||[]).map(x=>`<span>${esc(x)}</span>`).join('');
+return `<article class="card"><div class="md">${m}<span class="av">Available</span></div><div class="b"><div class="pr">GH₵ ${Number(r.price).toLocaleString()} <small>/ month</small></div><h3>${esc(r.type)}</h3><p class="loc">${esc(r.area)}, Accra</p><div class="am">${am}</div><p class="ag">${esc(r.agent||'Agent')} ${r.verified?'<span class="vf">Verified</span>':''}</p><div class="act"><a class="btn" href="tel:${esc(r.phone)}">Call</a><a class="btn dk" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a></div></div></article>`}
 function show(){
-const a=$('#a').value,t=$('#t').value,b=+$('#bd').value.replace(/\D/g,'')||Infinity;
-const l=rooms.filter(r=>(!a||r.area===a)&&(!t||r.type===t)&&Number(r.price)<=b);
+const a=$('#a').value,t=$('#t').value;
+const l=rooms.filter(r=>(!a||r.area===a)&&(!t||r.type===t));
 $('#list').innerHTML=l.length?l.map(card).join(''):'<p class="empty">No rooms match yet. Try another area or a higher budget.</p>';
 $('#cnt').textContent=l.length+(l.length===1?' room':' rooms')}
-$('#go').onclick=show;$('#a').onchange=show;$('#t').onchange=show;$('#bd').oninput=show;
+$('#go').onclick=show;$('#a').onchange=show;$('#t').onchange=show;
 $('#chips').onclick=e=>{const a=e.target.dataset.a;if(a){$('#a').value=a;show()}};
 show();
 
@@ -174,17 +195,20 @@ async function up(f){const fd=new FormData();fd.append('file',f);fd.append('uplo
 const r=await fetch(`https://api.cloudinary.com/v1_1/${CFG.cloudinary.cloudName}/auto/upload`,{method:'POST',body:fd});const j=await r.json();
 if(!j.secure_url)throw new Error(j.error?.message||'Upload failed');return{url:j.secure_url,type:j.resource_type}}
 $('#pf').onsubmit=async e=>{e.preventDefault();const d=new FormData(e.target),m=$('#pm');m.className='msg';m.textContent='Publishing…';
-try{if(!user.emailVerified)throw new Error('Verify your email first, then tap I\'ve verified.');let md={url:'',type:''};const f=d.get('file');if(f&&f.size){if(f.type.startsWith('video/')){if(f.size>60e6)throw new Error('Video is too large (60 MB max). Record in 1080p or trim it.');if(await dur(f)>31)throw new Error('Videos can be 30 seconds at most. Please trim yours.')}md=await up(f)}
-await fb.F.addDoc(fb.F.collection(fb.db,'rooms'),{type:d.get('type'),area:d.get('area'),price:+String(d.get('price')).replace(/\D/g,''),phone:d.get('phone'),whatsapp:d.get('whatsapp')||'',media:md.url,mediaType:md.type,agent:prof.agency||user.displayName||'Agent',status:'available',uid:user.uid,createdAt:fb.F.serverTimestamp()});
+try{if(!user.emailVerified)throw new Error('Verify your email first, then tap I\'ve verified.');if(myLive>=allow)throw new Error('You have used your '+allow+' live rooms. Tap Contact us to add more, or delete or mark a room as rented.');let md={url:'',type:''};const f=d.get('file');if(f&&f.size){if(f.type.startsWith('video/')){if(f.size>60e6)throw new Error('Video is too large (60 MB max). Record in 1080p or trim it.');if(await dur(f)>31)throw new Error('Videos can be 30 seconds at most. Please trim yours.')}md=await up(f)}
+await fb.F.addDoc(fb.F.collection(fb.db,'rooms'),{type:d.get('type'),area:d.get('area'),price:+String(d.get('price')).replace(/\D/g,''),phone:d.get('phone'),whatsapp:d.get('whatsapp')||'',media:md.url,mediaType:md.type,agent:prof.agency||user.displayName||'Agent',status:'available',amenities:d.getAll('am'),uid:user.uid,createdAt:fb.F.serverTimestamp()});
 e.target.reset();fillProf();m.className='msg ok';m.textContent='Room published'}catch(x){m.textContent=x.message}};
 
-function fillProf(){if(!user)return;$('#who').textContent='Signed in as '+(prof.agency||user.displayName||user.email);
+function whoTxt(){if(user)$('#who').textContent='Signed in as '+(prof.agency||user.displayName||user.email)+' · '+myLive+' of '+allow+' live rooms used'}
+function notices(l){let seen=0;try{seen=+localStorage.getItem('seen')||0}catch(x){}const n=l.filter(x=>(x.createdAt?.seconds||0)>seen);latest=l[0]?.createdAt?.seconds||0;$('#nt').hidden=!n.length;$('#nt').innerHTML=n.length?'<b>Message from Efiehub</b>'+n.map(x=>`<p style="margin:6px 0">${esc(x.text)}</p>`).join('')+'<button type="button" class="btn dk" id="ntOk" style="width:100%">Got it</button>':'';$('#nb').hidden=!n.length;$('#nb').textContent=n.length;if(n.length&&!$('#ag').open)$('#ag').showModal()}
+$('#nt').onclick=e=>{if(e.target.id==='ntOk'){try{localStorage.setItem('seen',latest)}catch(x){}$('#nt').hidden=true;$('#nb').hidden=true}};
+function fillProf(){if(!user)return;whoTxt();
 const p=$('#prf').elements,f=$('#pf').elements;p.name.value=prof.name||user.displayName||'';p.agency.value=prof.agency||'';p.phone.value=prof.phone||'';p.whatsapp.value=prof.whatsapp||'';
 if(!f.phone.value)f.phone.value=prof.phone||'';if(!f.whatsapp.value)f.whatsapp.value=prof.whatsapp||''}
-function myRooms(l){l.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+function myRooms(l){myLive=l.filter(r=>r.status!=='rented').length;whoTxt();l.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
 $('#my').innerHTML=l.length?l.map(r=>{const rt=r.status==='rented';return `<div class="mr"><b>GH₵ ${Number(r.price).toLocaleString()}</b> ${esc(r.type)}<br><small>${esc(r.area)} · ${rt?'Rented (hidden)':'Live'}</small><div class="act"><button class="btn" data-id="${r.id}" data-k="st" data-s="${rt?'available':'rented'}">${rt?'Mark as available':'Mark as rented'}</button><button class="btn" data-id="${r.id}" data-k="del">Delete</button></div></div>`}).join(''):'<p class="note">You haven\'t posted a room yet.</p>'}
 $('#my').onclick=async e=>{const b=e.target.closest('button[data-id]');if(!b)return;const F=fb.F,ref=F.doc(fb.db,'rooms',b.dataset.id);
-try{if(b.dataset.k==='st')await F.updateDoc(ref,{status:b.dataset.s});else if(b.dataset.armed)await F.deleteDoc(ref);else{b.dataset.armed=1;b.textContent='Tap again to delete'}}catch(x){b.textContent='Failed, try again'}};
+try{if(b.dataset.k==='st'&&b.dataset.s==='available'&&myLive>=allow){b.textContent='Limit reached. Tap Contact us';return}if(b.dataset.k==='st')await F.updateDoc(ref,{status:b.dataset.s});else if(b.dataset.armed)await F.deleteDoc(ref);else{b.dataset.armed=1;b.textContent='Tap again to delete'}}catch(x){b.textContent='Failed, try again'}};
 $$('[data-v]').forEach(b=>b.onclick=()=>{$$('[data-v]').forEach(x=>x.classList.toggle('on',x===b));$$('[data-vw]').forEach(v=>v.hidden=v.dataset.vw!==b.dataset.v)});
 $('#prf').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),m=$('#rm');m.className='msg';m.textContent='';
 try{await fb.F.setDoc(fb.F.doc(fb.db,'agents',user.uid),d,{merge:true});await fb.Au.updateProfile(user,{displayName:d.name||user.displayName});prof={...prof,...d};fillProf();m.className='msg ok';m.textContent='Profile saved'}catch(x){m.textContent=x.message}};
@@ -196,9 +220,10 @@ $('#vr').onclick=async()=>{await user.reload();authUI()};
 const V='10.12.2',u=n=>`https://www.gstatic.com/firebasejs/${V}/firebase-${n}.js`;
 const [A,Au,F]=await Promise.all([import(u('app')),import(u('auth')),import(u('firestore'))]);
 const app=A.initializeApp(CFG.firebase);fb={Au,F,auth:Au.getAuth(app),db:F.getFirestore(app)};
-Au.onAuthStateChanged(fb.auth,async x=>{user=x;prof={};if(unMy){unMy();unMy=null}$('#my').innerHTML='';authUI();if(!x)return;
+Au.onAuthStateChanged(fb.auth,async x=>{user=x;prof={};allow=FREE;if(unNt){unNt();unNt=null}if(unMy){unMy();unMy=null}$('#my').innerHTML='';authUI();if(!x)return;
 try{const g=await F.getDoc(F.doc(fb.db,'agents',x.uid));prof=g.exists()?g.data():{}}catch(e){}
-fillProf();unMy=F.onSnapshot(F.query(F.collection(fb.db,'rooms'),F.where('uid','==',x.uid)),q=>myRooms(q.docs.map(d=>({id:d.id,...d.data()}))))});
+try{const p=await F.getDoc(F.doc(fb.db,'plans',x.uid));allow=p.exists()?(Number(p.data().limit)||FREE):FREE}catch(e){}
+fillProf();unNt=F.onSnapshot(F.query(F.collection(fb.db,'notices'),F.orderBy('createdAt','desc'),F.limit(3)),q=>notices(q.docs.map(d=>d.data())),()=>{});unMy=F.onSnapshot(F.query(F.collection(fb.db,'rooms'),F.where('uid','==',x.uid)),q=>myRooms(q.docs.map(d=>({id:d.id,...d.data()}))))});
 F.onSnapshot(F.query(F.collection(fb.db,'rooms'),F.orderBy('createdAt','desc'),F.limit(60)),s=>{rooms=s.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.status!=='rented');show()})})();
 </script>
 </body>
