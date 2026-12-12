@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Efiehub – Find rooms in Accra</title>
+<title>Rentiva – Find rooms in Accra</title>
 <meta name="description" content="Search rooms in Accra by location and room type. Call or WhatsApp agents directly.">
 <meta name="theme-color" content="#1A1405">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Efiehub">
+<meta name="apple-mobile-web-app-title" content="Rentiva">
 <style>
 :root{--g:#DDB35C;--br:#6B4A12;--ink:#1A1405;--cr:#FBF6EA;--ln:#E7E0D0;--mu:#5C5440;--gd:#8A5F0B}
 *{box-sizing:border-box}
@@ -86,7 +86,7 @@ dialog[open]{animation:pop .25s ease}dialog[open]::backdrop{animation:fade .25s 
 </head>
 <body>
 <header><div class="w">
-<a class="lg" href="./"><img src="icon-192.png" alt="">Rently</a>
+<a class="lg" href="./"><img src="icon-192.png" alt="">Rentiva</a>
 <div style="display:flex;gap:8px"><button class="btn" id="ctBtn">Contact us</button><button class="btn dk" id="agentBtn" aria-label="Agent account" style="position:relative;width:44px;padding:0;border-radius:50%"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span id="nb" hidden></span></button></div>
 </div></header>
 
@@ -101,19 +101,19 @@ dialog[open]{animation:pop .25s ease}dialog[open]::backdrop{animation:fade .25s 
 <div class="chips" id="chips"></div>
 <div class="hd"><h2>Available rooms</h2><span id="cnt"></span></div>
 <div id="list"></div>
-<footer>© Efiehub. Never pay an agent before you have seen the room.</footer>
+<footer>© Rentiva. Never pay an agent before you have seen the room.</footer>
 </main>
 
 <button id="fab" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>Install app</button>
 
 <dialog id="ins"><div class="dc">
 <button class="x" aria-label="Close" data-c="ins">×</button>
-<h2>Install Efiehub</h2><p>Add Efiehub to your device to open it like a normal app.</p>
+<h2>Install Rentiva</h2><p>Add Rentiva to your device to open it like a normal app.</p>
 <div class="tabs" role="tablist">
 <button class="btn" data-os="ios">iPhone</button><button class="btn" data-os="and">Android</button><button class="btn" data-os="pc">Laptop</button></div>
-<ol data-p="ios"><li>Open efiehub in <b>Safari</b>. Other browsers on iPhone can't install apps.</li><li>Tap the <b>Share</b> button (square with an arrow) at the bottom of the screen.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. The Efiehub icon now sits on your home screen.</li></ol>
-<ol data-p="and"><li>Open Efiehub in <b>Chrome</b>.</li><li>Tap the <b>⋮</b> menu in the top right.</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>).</li><li>Tap <b>Install</b> to confirm.</li></ol>
-<ol data-p="pc"><li>Open Efiehub in <b>Chrome</b> or <b>Edge</b>.</li><li>Click the <b>install icon</b> at the right end of the address bar (a screen with a small arrow).</li><li>No icon? Open the browser menu and choose <b>Install Efiehub</b> (Edge: <b>Apps</b> then <b>Install this site as an app</b>).</li><li>Click <b>Install</b>. On a Mac with Safari, use <b>File</b> then <b>Add to Dock</b>.</li></ol>
+<ol data-p="ios"><li>Open Rentiva in <b>Safari</b>. Other browsers on iPhone can't install apps.</li><li>Tap the <b>Share</b> button (square with an arrow) at the bottom of the screen.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. The Rentiva icon now sits on your home screen.</li></ol>
+<ol data-p="and"><li>Open Rentiva in <b>Chrome</b>.</li><li>Tap the <b>⋮</b> menu in the top right.</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>).</li><li>Tap <b>Install</b> to confirm.</li></ol>
+<ol data-p="pc"><li>Open Rentiva in <b>Chrome</b> or <b>Edge</b>.</li><li>Click the <b>install icon</b> at the right end of the address bar (a screen with a small arrow).</li><li>No icon? Open the browser menu and choose <b>Install Rentiva</b> (Edge: <b>Apps</b> then <b>Install this site as an app</b>).</li><li>Click <b>Install</b>. On a Mac with Safari, use <b>File</b> then <b>Add to Dock</b>.</li></ol>
 <button class="btn gd" id="inow" hidden style="width:100%">Install now</button>
 </div></dialog>
 
@@ -138,7 +138,7 @@ dialog[open]{animation:pop .25s ease}dialog[open]::backdrop{animation:fade .25s 
 const CFG={
 firebase:{apiKey:"AIzaSyDOFi04PfQHfjNmPBtFS2PELDCP4HNAgtc",authDomain:"efiehub-ef63a.firebaseapp.com",projectId:"efiehub-ef63a",appId:"1:211101336380:web:d967eb47f10f56a1ce1439"},
 cloudinary:{cloudName:"k3rr8atx",uploadPreset:"efiehub_rooms"},
-owner:{phone:"0240000000"}
+owner:{phone:"0553916228"}
 };
 const LIVE=!CFG.firebase.apiKey.startsWith("YOUR");
 const AREAS=["East Legon","Madina","Kasoa","Osu","Tema","Dansoman","Lapaz","Spintex","Adenta","Achimota","Kasoa","Teshie","Haatso","Kanda"].filter((v,i,a)=>a.indexOf(v)===i).sort();
@@ -200,7 +200,7 @@ await fb.F.addDoc(fb.F.collection(fb.db,'rooms'),{type:d.get('type'),area:d.get(
 e.target.reset();fillProf();m.className='msg ok';m.textContent='Room published'}catch(x){m.textContent=x.message}};
 
 function whoTxt(){if(user)$('#who').textContent='Signed in as '+(prof.agency||user.displayName||user.email)+' · '+myLive+' of '+allow+' live rooms used'}
-function notices(l){let seen=0;try{seen=+localStorage.getItem('seen')||0}catch(x){}const n=l.filter(x=>(x.createdAt?.seconds||0)>seen);latest=l[0]?.createdAt?.seconds||0;$('#nt').hidden=!n.length;$('#nt').innerHTML=n.length?'<b>Message from Efiehub</b>'+n.map(x=>`<p style="margin:6px 0">${esc(x.text)}</p>`).join('')+'<button type="button" class="btn dk" id="ntOk" style="width:100%">Got it</button>':'';$('#nb').hidden=!n.length;$('#nb').textContent=n.length;if(n.length&&!$('#ag').open)$('#ag').showModal()}
+function notices(l){let seen=0;try{seen=+localStorage.getItem('seen')||0}catch(x){}const n=l.filter(x=>(x.createdAt?.seconds||0)>seen);latest=l[0]?.createdAt?.seconds||0;$('#nt').hidden=!n.length;$('#nt').innerHTML=n.length?'<b>Message from Rentiva</b>'+n.map(x=>`<p style="margin:6px 0">${esc(x.text)}</p>`).join('')+'<button type="button" class="btn dk" id="ntOk" style="width:100%">Got it</button>':'';$('#nb').hidden=!n.length;$('#nb').textContent=n.length;if(n.length&&!$('#ag').open)$('#ag').showModal()}
 $('#nt').onclick=e=>{if(e.target.id==='ntOk'){try{localStorage.setItem('seen',latest)}catch(x){}$('#nt').hidden=true;$('#nb').hidden=true}};
 function fillProf(){if(!user)return;whoTxt();
 const p=$('#prf').elements,f=$('#pf').elements;p.name.value=prof.name||user.displayName||'';p.agency.value=prof.agency||'';p.phone.value=prof.phone||'';p.whatsapp.value=prof.whatsapp||'';
