@@ -290,6 +290,11 @@ form input,form select,form textarea{border:1px solid var(--ln);border-radius:11
   <button class="btn gd" id="inow" hidden style="width:100%">Install now</button>
 </div></dialog>
 <dialog id="ct"><div class="dc"><button class="x" aria-label="Close" data-c="ct">×</button><h2>Contact us</h2><p>Questions, more rooms or featured listings? Reach us directly.</p><div class="act"><a class="btn" id="ctCall">Call</a><a class="btn dk" id="ctWa" target="_blank" rel="noopener">WhatsApp</a></div></div></dialog>
+<dialog id="alertDlg"><div class="dc">
+  <button class="x" aria-label="Close" data-c="alertDlg">×</button><h2>Room alerts</h2><p>Get a notification when a matching room is listed. You can turn alerts off any time.</p>
+  <label>Location<select id="alertArea"></select></label><label>Room type<select id="alertType"></select></label>
+  <p class="msg" id="alertMsg"></p><button type="button" class="btn gd" id="alertToggle" style="width:100%">Enable alerts</button>
+</div></dialog>
 <dialog id="ag"><div class="dc">
   <button class="x" aria-label="Close" data-c="ag">×</button>
   <div id="off" hidden><h2>Agent accounts</h2><p>This demo is not connected to a database yet.</p><div class="note">Add your Firebase and Cloudinary keys at the top of the script in <b>index.html</b>, then agents can sign up and post rooms.</div></div>
@@ -304,7 +309,7 @@ form input,form select,form textarea{border:1px solid var(--ln);border-radius:11
     <div id="my" data-vw="my" hidden></div>
     <div id="upg" data-vw="up" hidden>
       <p class="note" id="planStatus">Current plan: Free (3 live rooms)</p>
-      <p class="note">Pay via Mobile Money or card on Paystack. Use <b id="payEmail">your Edanhub email</b> at checkout so your upgrade activates automatically.</p>
+      <p class="note">Pay via Mobile Money or card on Paystack using <b id="payEmail">your Edanhub email</b>. Contact Edanhub after payment; your room limit changes once payment is verified.</p>
       <div class="plan-card"><div><span class="plan-badge">MOST POPULAR</span><b>Starter · 10 live rooms</b><small>GH₵ 50 / month · Ideal for active agents</small></div><a class="btn gd" id="linkStarter" target="_blank" rel="noopener">GH₵ 50</a></div>
       <div class="plan-card"><div><b>Pro · 15 live rooms</b><small>GH₵ 100 / month · Maximum room slots</small></div><a class="btn gd" id="linkPro" target="_blank" rel="noopener">GH₵ 100</a></div>
       <div class="plan-card" id="verBox"><div><b>Verified Agent Badge</b><small>GH₵ 30 one-time · Shows Verified on all rooms</small></div><a class="btn dk" id="linkVerified" target="_blank" rel="noopener">GH₵ 30</a></div>
@@ -344,6 +349,33 @@ $('#ck').innerHTML=AMEN.map(x=>`<label><input type="checkbox" name="am" value="$
 const ph=CFG.owner.phone;$('#ctCall').href='tel:'+ph;$('#ctWa').href='https://wa.me/'+ph.replace(/\D/g,'').replace(/^0/,'233');$('#ctBtn').onclick=()=>$('#ct').showModal();$('#footerContactBtn').onclick=()=>$('#ct').showModal();
 $('#linkStarter').href=CFG.paystackLinks.starter;$('#linkPro').href=CFG.paystackLinks.pro;$('#linkVerified').href=CFG.paystackLinks.verified;
 $('#chips').innerHTML=["East Legon","Madina","Kasoa","Osu","Tema"].map(a=>`<button class="chip" data-a="${a}">${a}</button>`).join('');
+$('#alertArea').innerHTML='<option value="All">All of Accra</option>'+AREAS.map(a=>`<option value="${a}">${a}</option>`).join('');
+$('#alertType').innerHTML=opts(TYPES,'Any room type');
+$('#notifyBtn').onclick=()=>{try{$('#alertArea').value=$('#a').value||'All';$('#alertType').value=$('#t').value;$('#alertToggle').textContent=localStorage.getItem('roomAlertToken')?'Turn off alerts':'Enable alerts'}catch(x){$('#alertMsg').textContent=x.message}$('#alertDlg').showModal()};
+$('#alertToggle').onclick=async()=>{
+  const b=$('#alertToggle'),m=$('#alertMsg');b.disabled=true;m.className='msg';m.textContent='';
+  try{
+    if(!LIVE)throw new Error('Room alerts are unavailable in demo mode.');
+    const saved=localStorage.getItem('roomAlertToken');
+    if(saved){
+      const M=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js');
+      const r=await fetch(CFG.notifyWebhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'unsubscribe',token:saved})});
+      const j=await r.json();if(!r.ok)throw new Error(j.error||'Could not turn alerts off.');
+      if(await M.isSupported())await M.deleteToken(M.getMessaging(fb.app));
+      localStorage.removeItem('roomAlertToken');b.textContent='Enable alerts';m.className='msg ok';m.textContent='Room alerts are off.';return
+    }
+    if(!('Notification'in window)||!('serviceWorker'in navigator))throw new Error('This browser cannot enable push notifications.');
+    const permission=await Notification.requestPermission();if(permission!=='granted')throw new Error('Allow notifications in your browser settings to receive room alerts.');
+    const M=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js');
+    if(!await M.isSupported())throw new Error('Push notifications are not supported by this browser.');
+    const registration=await navigator.serviceWorker.register('./sw.js');
+    const token=await M.getToken(M.getMessaging(fb.app),{vapidKey:CFG.vapidKey,serviceWorkerRegistration:registration});
+    if(!token)throw new Error('The browser did not provide a notification token. Please try again.');
+    const r=await fetch(CFG.notifyWebhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'subscribe',token,area:$('#alertArea').value||'All',type:$('#alertType').value||''})});
+    const j=await r.json();if(!r.ok)throw new Error(j.error||'Could not save your room alert.');
+    localStorage.setItem('roomAlertToken',token);b.textContent='Turn off alerts';m.className='msg ok';m.textContent='Alerts are on. We’ll notify you about matching rooms.'
+  }catch(x){m.className='msg';m.textContent=x.message}finally{b.disabled=false}
+};
 function card(r){
   const m=r.media?(r.mediaType==='video'?`<video src="${esc(r.media)}" controls playsinline preload="metadata"></video>`:`<img src="${esc(r.media)}" alt="${esc(r.type)} in ${esc(r.area)}" loading="lazy">`):`<div class="ph"><img src="icon-192.png" alt=""></div>`;
   const wa=String(r.whatsapp||r.phone||'').replace(/\D/g,'').replace(/^0/,'233');const am=(r.amenities||[]).map(x=>`<span>${esc(x)}</span>`).join('');
@@ -385,10 +417,13 @@ const dur=f=>new Promise((ok,no)=>{const v=document.createElement('video');v.pre
 async function up(f){const fd=new FormData();fd.append('file',f);fd.append('upload_preset',CFG.cloudinary.uploadPreset);
   const r=await fetch(`https://api.cloudinary.com/v1_1/${CFG.cloudinary.cloudName}/auto/upload`,{method:'POST',body:fd});const j=await r.json();
   if(!j.secure_url)throw new Error(j.error?.message||'Upload failed');return{url:j.secure_url,type:j.resource_type}}
-$('#pf').onsubmit=async e=>{e.preventDefault();const d=new FormData(e.target),m=$('#pm');m.className='msg';m.textContent='Publishing…';
+$('#pf').onsubmit=async e=>{e.preventDefault();const d=new FormData(e.target),m=$('#pm'),submit=e.target.querySelector('button[type="submit"],button:not([type])');m.className='msg';m.textContent='Publishing…';if(submit)submit.disabled=true;
   try{if(!user.emailVerified)throw new Error('Verify your email first, then tap I\'ve verified.');if(myLive>=allow)throw new Error('You have used all '+allow+' live rooms. Open the Upgrade tab to add more slots, or mark a room as rented.');let md={url:'',type:''};const f=d.get('file');if(f&&f.size){if(f.type.startsWith('video/')){if(f.size>60e6)throw new Error('Video is too large (60 MB max). Record in 1080p or trim it.');if(await dur(f)>31)throw new Error('Videos can be 30 seconds at most. Please trim yours.')}md=await up(f)}
-  await fb.F.addDoc(fb.F.collection(fb.db,'rooms'),{type:d.get('type'),area:d.get('area'),price:+String(d.get('price')).replace(/\D/g,''),phone:d.get('phone'),whatsapp:d.get('whatsapp')||'',media:md.url,mediaType:md.type,agent:prof.agency||user.displayName||'Agent',verified:!!prof.verified,status:'available',amenities:d.getAll('am'),uid:user.uid,createdAt:fb.F.serverTimestamp()});
-  e.target.reset();fillProf();m.className='msg ok';m.textContent='Room published'}catch(x){m.textContent=x.message}};
+  const room={type:d.get('type'),area:d.get('area'),price:+String(d.get('price')).replace(/\D/g,''),phone:d.get('phone'),whatsapp:d.get('whatsapp')||'',media:md.url,mediaType:md.type,agent:prof.agency||user.displayName||'Agent',amenities:d.getAll('am')};
+  const roomId=fb.F.doc(fb.F.collection(fb.db,'rooms')).id,token=await user.getIdToken(true);
+  const r=await fetch(CFG.notifyWebhook,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({action:'createRoom',roomId,room})});
+  const result=await r.json();if(!r.ok)throw new Error(result.error||'Could not publish room.');
+  e.target.reset();fillProf();m.className='msg ok';m.textContent='Room published'}catch(x){m.textContent=x.message}finally{if(submit)submit.disabled=false}};
 function whoTxt(){if(user)$('#who').textContent='Signed in as '+(prof.agency||user.displayName||user.email)+(prof.verified?' ✓':'')+' · '+myLive+' of '+allow+' live rooms used'}
 function notices(l){let seen=0;try{seen=+localStorage.getItem('seen')||0}catch(x){}const n=l.filter(x=>(x.createdAt?.seconds||0)>seen);latest=l[0]?.createdAt?.seconds||0;$('#nt').hidden=!n.length;$('#nt').innerHTML=n.length?'<b>Message from Edanhub</b>'+n.map(x=>`<p style="margin:6px 0">${esc(x.text)}</p>`).join('')+'<button type="button" class="btn dk" id="ntOk" style="width:100%">Got it</button>':'';$('#nb').hidden=!n.length;$('#nb').textContent=n.length;if(n.length&&!$('#ag').open)$('#ag').showModal()}
 $('#nt').onclick=e=>{if(e.target.id==='ntOk'){try{localStorage.setItem('seen',latest)}catch(x){}$('#nt').hidden=true;$('#nb').hidden=true}};
@@ -399,7 +434,7 @@ function fillProf(){if(!user)return;whoTxt();
 function myRooms(l){myLive=l.filter(r=>r.status!=='rented').length;whoTxt();l.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
   $('#my').innerHTML=l.length?l.map(r=>{const rt=r.status==='rented';return `<div class="mr"><b>GH₵ ${Number(r.price).toLocaleString()}</b> ${esc(r.type)}<br><small>${esc(r.area)} · ${rt?'Rented (hidden)':'Live'}</small><div class="act"><button class="btn" data-id="${r.id}" data-k="st" data-s="${rt?'available':'rented'}">${rt?'Mark as available':'Mark as rented'}</button><button class="btn" data-id="${r.id}" data-k="del">Delete</button></div></div>`}).join(''):'<p class="note">You haven\'t posted a room yet.</p>'}
 $('#my').onclick=async e=>{const b=e.target.closest('button[data-id]');if(!b)return;const F=fb.F,ref=F.doc(fb.db,'rooms',b.dataset.id);
-  try{if(b.dataset.k==='st'&&b.dataset.s==='available'&&myLive>=allow){setTab('up');return}if(b.dataset.k==='st')await F.updateDoc(ref,{status:b.dataset.s});else if(b.dataset.armed)await F.deleteDoc(ref);else{b.dataset.armed=1;b.textContent='Tap again to delete'}}catch(x){b.textContent='Failed, try again'}};
+  try{if(b.dataset.k==='st'&&b.dataset.s==='available'){if(myLive>=allow){setTab('up');return}const token=await user.getIdToken(true),r=await fetch(CFG.notifyWebhook,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({action:'setRoomAvailable',roomId:b.dataset.id})});const result=await r.json();if(!r.ok)throw new Error(result.error||'Could not make this room available.')}else if(b.dataset.k==='st')await F.updateDoc(ref,{status:b.dataset.s});else if(b.dataset.armed)await F.deleteDoc(ref);else{b.dataset.armed=1;b.textContent='Tap again to delete'}}catch(x){b.textContent=x.message||'Failed, try again'}};
 $$('[data-v]').forEach(b=>b.onclick=()=>setTab(b.dataset.v));
 $('#prf').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),m=$('#rm');m.className='msg';m.textContent='';
   try{d.email=user.email.toLowerCase();await fb.F.setDoc(fb.F.doc(fb.db,'agents',user.uid),d,{merge:true});await fb.Au.updateProfile(user,{displayName:d.name||user.displayName});prof={...prof,...d};fillProf();m.className='msg ok';m.textContent='Profile saved'}catch(x){m.textContent=x.message}};
@@ -410,11 +445,11 @@ $('#vr').onclick=async()=>{await user.reload();authUI()};
 (async()=>{authUI();if(!LIVE)return;
   const V='10.12.2',u=n=>`https://www.gstatic.com/firebasejs/${V}/firebase-${n}.js`;
   const [A,Au,F]=await Promise.all([import(u('app')),import(u('auth')),import(u('firestore'))]);
-  const app=A.initializeApp(CFG.firebase);fb={Au,F,auth:Au.getAuth(app),db:F.getFirestore(app)};
+  const app=A.initializeApp(CFG.firebase);fb={Au,F,app,auth:Au.getAuth(app),db:F.getFirestore(app)};
   Au.onAuthStateChanged(fb.auth,async x=>{user=x;prof={};allow=FREE;if(unNt){unNt();unNt=null}if(unMy){unMy();unMy=null}if(unPl){unPl();unPl=null}if(unAg){unAg();unAg=null}$('#my').innerHTML='';authUI();if(!x)return;
     F.setDoc(F.doc(fb.db,'agents',x.uid),{email:x.email.toLowerCase()},{merge:true}).catch(()=>{});
     unAg=F.onSnapshot(F.doc(fb.db,'agents',x.uid),g=>{prof=g.exists()?g.data():{};fillProf()},()=>{});
-    unPl=F.onSnapshot(F.doc(fb.db,'plans',x.uid),p=>{const d=p.exists()?p.data():{};allow=Number(d.limit)||FREE;$('#planStatus').textContent=allow>FREE?`Current plan: ${(d.tier||'Paid').toUpperCase()} (${allow} live rooms)`:`Current plan: Free (${FREE} live rooms)`;whoTxt()},()=>{});
+    unPl=F.onSnapshot(F.doc(fb.db,'plans',x.uid),p=>{const d=p.exists()?p.data():{},end=d.activated&&d.activated.toMillis?d.activated.toMillis()+30*864e5:0,on=Date.now()<end,tier=d.tier||'paid',planLimit=Number(d.limit),validPlan=tier==='starter'&&planLimit===10||tier==='pro'&&planLimit===15;allow=on&&validPlan?planLimit:FREE;$('#planStatus').textContent=on&&validPlan?`Current plan: ${tier.toUpperCase()} (${allow} live rooms) · until ${new Date(end).toLocaleDateString()}`:end?`Your ${tier.toUpperCase()} plan has expired or is invalid. Free plan: ${FREE} live rooms.`:`Current plan: Free (${FREE} live rooms)`;whoTxt()},()=>{});
     unNt=F.onSnapshot(F.query(F.collection(fb.db,'notices'),F.orderBy('createdAt','desc'),F.limit(3)),q=>notices(q.docs.map(d=>d.data())),()=>{});
     unMy=F.onSnapshot(F.query(F.collection(fb.db,'rooms'),F.where('uid','==',x.uid)),q=>myRooms(q.docs.map(d=>({id:d.id,...d.data()}))))});
   F.onSnapshot(F.query(F.collection(fb.db,'rooms'),F.orderBy('createdAt','desc'),F.limit(60)),s=>{rooms=s.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.status!=='rented');show()})})();
