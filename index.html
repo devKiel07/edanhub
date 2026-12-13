@@ -207,7 +207,10 @@ form input,form select,form textarea{border:1px solid var(--ln);border-radius:11
 #nb{background:#c0392b}
 @media(max-width:700px){
   header .w{height:66px}
-  #notifyBtn{width:42px;padding:0}
+  .lg{font-size:20px;gap:8px}
+  .lg img{height:38px;width:38px}
+  #ctBtn{min-height:40px;padding:0 10px;font-size:13px;white-space:nowrap}
+  #notifyBtn,#agentBtn{width:40px!important;height:40px;min-height:40px;padding:0}
   #notifyBtn .notify-label{display:none}
   main.w{padding-top:30px}
   main.w:before{font-size:10px;margin-bottom:13px}
@@ -238,8 +241,8 @@ form input,form select,form textarea{border:1px solid var(--ln);border-radius:11
 @media(max-width:360px){
   .lg{font-size:19px;gap:7px}
   .lg img{height:36px;width:36px}
-  header .btn{padding:0 9px}
-  #notifyBtn,#agentBtn{width:38px!important}
+  #ctBtn{min-height:38px;padding:0 7px;font-size:12px}
+  #notifyBtn,#agentBtn{width:36px!important;height:36px;min-height:36px}
   header .w>div{gap:5px!important}
 }
 @media(min-width:900px){main.w{padding-top:54px}}
@@ -325,7 +328,7 @@ const CFG={
 };
 const LIVE=!CFG.firebase.apiKey.startsWith("YOUR");
 const AREAS=["East Legon","Madina","Kasoa","Osu","Tema","Dansoman","Lapaz","Spintex","Adenta","Achimota","Kasoa","Teshie","Haatso","Kanda"].filter((v,i,a)=>a.indexOf(v)===i).sort();
-const TYPES=["Single room","Chamber and hall","Self-contained","2-bedroom apartment","Store or shop"];
+const TYPES=["Single room","Chamber and hall","Self-contained","2-bedroom apartment","3-bedroom apartment","4-bedroom apartment"];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let rooms=[
