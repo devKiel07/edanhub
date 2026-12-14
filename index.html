@@ -251,11 +251,11 @@ header .w>div{gap:5px!important}
 <form id="pf" data-vw="new"><label>Room type<select name="type" id="pt" required></select></label><label>Location<select name="area" id="pa" required></select></label><label>Price (GH₵ per month)<input name="price" inputmode="numeric" required></label><div><div style="font-size:13px;font-weight:600;color:var(--mu);margin-bottom:6px">Amenities (tick all that apply)</div><div class="ck" id="ck"></div></div><label>Phone number<input name="phone" type="tel" required placeholder="024 000 0000"></label><label>WhatsApp (optional)<input name="whatsapp" type="tel"></label><label>Photo or video (video: 30 seconds max)<input name="file" type="file" accept="image/*,video/*"></label><p class="msg" id="pm"></p><button class="btn gd">Publish room</button></form>
 <div id="my" data-vw="my" hidden></div>
 <div id="upg" data-vw="up" hidden>
-<p class="note" id="planStatus">Current plan: Free (3 live rooms)</p>
+<p class="note" id="planStatus">Current plan: Free (1 live room)</p>
 <p class="note">Pay via Mobile Money or card on Paystack using <b id="payEmail">your Edanhub email</b>. Contact Edanhub after payment; your room limit changes once payment is verified.</p>
 <div class="plan-card"><div><span class="plan-badge">MOST POPULAR</span><b>Starter · 10 live rooms</b><small>GH₵ 50 / month · Ideal for active agents</small></div><a class="btn gd" id="linkStarter" target="_blank" rel="noopener">GH₵ 50</a></div>
 <div class="plan-card"><div><b>Pro · 15 live rooms</b><small>GH₵ 100 / month · Maximum room slots</small></div><a class="btn gd" id="linkPro" target="_blank" rel="noopener">GH₵ 100</a></div>
-<div class="plan-card" id="verBox"><div><b>Verified Agent Badge</b><small>GH₵ 30 one-time · Shows Verified on all rooms</small></div><a class="btn dk" id="linkVerified" target="_blank" rel="noopener">GH₵ 30</a></div>
+<div class="plan-card" id="verBox"><div><b>Verified Agent Badge</b><small>GH₵ 20 one-time · Shows Verified on all rooms</small></div><a class="btn dk" id="linkVerified" target="_blank" rel="noopener">GH₵ 20</a></div>
 <p class="note" id="verActive" hidden>✓ Your account has the <b>Verified Agent</b> badge.</p>
 </div>
 <form id="prf" data-vw="pr" hidden><label>Full name<input name="name"></label><label>Agency name (optional)<input name="agency"></label><label>Phone number<input name="phone" type="tel"></label><label>WhatsApp number<input name="whatsapp" type="tel"></label><p class="msg" id="rm"></p><button class="btn gd">Save profile</button></form>
@@ -280,7 +280,7 @@ let rooms=!LIVE?[
 {type:"Self-contained",area:"Madina",price:900,agent:"Sample agent",phone:"0240000000",verified:true},
 {type:"Chamber and hall",area:"East Legon",price:1500,agent:"Sample agent",phone:"0240000000"},
 {type:"Single room",area:"Kasoa",price:600,agent:"Sample agent",phone:"0240000000"}]:[];
-const FREE=3;let fb={},user=null,prof={},unMy=null,unNt=null,unPl=null,unAg=null,allow=FREE,myLive=0,latest=0;
+const FREE=1;const rl=n=>n+(n===1?' live room':' live rooms');let fb={},user=null,prof={},unMy=null,unNt=null,unPl=null,unAg=null,allow=FREE,myLive=0,latest=0;
 const opts=(a,first)=>(first?`<option value="">${first}</option>`:'')+a.map(x=>`<option>${x}</option>`).join('');
 $('#a').innerHTML=opts(AREAS,'All of Accra');$('#t').innerHTML=opts(TYPES,'Any type');
 $('#pa').innerHTML=opts(AREAS);$('#pt').innerHTML=opts(TYPES);
@@ -292,25 +292,24 @@ $('#chips').innerHTML=["East Legon","Madina","Kasoa","Osu","Tema"].map(a=>`<butt
 $('#alertArea').innerHTML='<option value="All">All of Accra</option>'+AREAS.map(a=>`<option value="${a}">${a}</option>`).join('');
 $('#alertType').innerHTML=opts(TYPES,'Any room type');
 $('#notifyBtn').onclick=()=>{try{$('#alertArea').value=$('#a').value||'All';$('#alertType').value=$('#t').value;$('#alertToggle').textContent=localStorage.getItem('roomAlertToken')?'Turn off alerts':'Enable alerts'}catch(x){$('#alertMsg').textContent=x.message}$('#alertDlg').showModal()};
-const getM=async()=>fb.M||await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js').catch(()=>{throw new Error('Could not load the alerts module. Check your connection, switch off any VPN or content blocker, and try again.')});
+const loadScript=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>no(new Error('Could not load the alerts library. Check your connection, switch off any VPN or content blocker, and try again.'));document.head.appendChild(e)});
+async function getMsg(){const B='https://www.gstatic.com/firebasejs/10.12.2/';if(!(window.firebase&&firebase.messaging)){await loadScript(B+'firebase-app-compat.js');await loadScript(B+'firebase-messaging-compat.js')}if(!firebase.apps.length)firebase.initializeApp(CFG.firebase);if(!firebase.messaging.isSupported())throw new Error('Push notifications are not supported by this browser.');return firebase.messaging()}
 $('#alertToggle').onclick=async()=>{
 const b=$('#alertToggle'),m=$('#alertMsg');b.disabled=true;m.className='msg';m.textContent='';
 try{
 if(!LIVE)throw new Error('Room alerts are unavailable in demo mode.');
 const saved=localStorage.getItem('roomAlertToken');
 if(saved){
-const M=await getM();
 const r=await fetch(CFG.notifyWebhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'unsubscribe',token:saved})});
 const j=await r.json();if(!r.ok)throw new Error(j.error||'Could not turn alerts off.');
-if(await M.isSupported())await M.deleteToken(M.getMessaging(fb.app));
+try{await (await getMsg()).deleteToken()}catch(x){}
 localStorage.removeItem('roomAlertToken');b.textContent='Enable alerts';m.className='msg ok';m.textContent='Room alerts are off.';return
 }
 if(!('Notification'in window)||!('serviceWorker'in navigator))throw new Error('This browser cannot enable push notifications.');
 const permission=await Notification.requestPermission();if(permission!=='granted')throw new Error('Allow notifications in your browser settings to receive room alerts.');
-const M=await getM();
-if(!await M.isSupported())throw new Error('Push notifications are not supported by this browser.');
+const msg=await getMsg();
 const registration=await navigator.serviceWorker.register('./sw.js');
-const token=await M.getToken(M.getMessaging(fb.app),{vapidKey:CFG.vapidKey,serviceWorkerRegistration:registration});
+const token=await msg.getToken({vapidKey:CFG.vapidKey,serviceWorkerRegistration:registration});
 if(!token)throw new Error('The browser did not provide a notification token. Please try again.');
 const r=await fetch(CFG.notifyWebhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'subscribe',token,area:$('#alertArea').value||'All',type:$('#alertType').value||''})});
 const j=await r.json();if(!r.ok)throw new Error(j.error||'Could not save your room alert.');
@@ -359,13 +358,13 @@ async function up(f){const fd=new FormData();fd.append('file',f);fd.append('uplo
 const r=await fetch(`https://api.cloudinary.com/v1_1/${CFG.cloudinary.cloudName}/auto/upload`,{method:'POST',body:fd});const j=await r.json();
 if(!j.secure_url)throw new Error(j.error?.message||'Upload failed');return{url:j.secure_url,type:j.resource_type}}
 $('#pf').onsubmit=async e=>{e.preventDefault();const d=new FormData(e.target),m=$('#pm'),submit=e.target.querySelector('button[type="submit"],button:not([type])');m.className='msg';m.textContent='Publishing…';if(submit)submit.disabled=true;
-try{if(!user.emailVerified)throw new Error('Verify your email first, then tap I\'ve verified.');if(myLive>=allow)throw new Error('You have used all '+allow+' live rooms. Open the Upgrade tab to add more slots, or mark a room as rented.');let md={url:'',type:''};const f=d.get('file');if(f&&f.size){if(f.type.startsWith('video/')){if(f.size>60e6)throw new Error('Video is too large (60 MB max). Record in 1080p or trim it.');if(await dur(f)>31)throw new Error('Videos can be 30 seconds at most. Please trim yours.')}md=await up(f)}
+try{if(!user.emailVerified)throw new Error('Verify your email first, then tap I\'ve verified.');if(myLive>=allow)throw new Error('You have used all '+rl(allow)+'. Open the Upgrade tab to add more slots, or mark a room as rented.');let md={url:'',type:''};const f=d.get('file');if(f&&f.size){if(f.type.startsWith('video/')){if(f.size>60e6)throw new Error('Video is too large (60 MB max). Record in 1080p or trim it.');if(await dur(f)>31)throw new Error('Videos can be 30 seconds at most. Please trim yours.')}md=await up(f)}
 const room={type:d.get('type'),area:d.get('area'),price:+String(d.get('price')).replace(/\D/g,''),phone:d.get('phone'),whatsapp:d.get('whatsapp')||'',media:md.url,mediaType:md.type,agent:prof.agency||user.displayName||'Agent',amenities:d.getAll('am')};
 const roomId=fb.F.doc(fb.F.collection(fb.db,'rooms')).id,token=await user.getIdToken(true);
 const r=await fetch(CFG.notifyWebhook,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({action:'createRoom',roomId,room})});
 const result=await r.json();if(!r.ok)throw new Error(result.error||'Could not publish room.');
 e.target.reset();fillProf();m.className='msg ok';m.textContent='Room published'}catch(x){m.textContent=x.message}finally{if(submit)submit.disabled=false}};
-function whoTxt(){if(user)$('#who').textContent='Signed in as '+(prof.agency||user.displayName||user.email)+(prof.verified?' ✓':'')+' · '+myLive+' of '+allow+' live rooms used'}
+function whoTxt(){if(user)$('#who').textContent='Signed in as '+(prof.agency||user.displayName||user.email)+(prof.verified?' ✓':'')+' · '+myLive+' of '+rl(allow)+' used'}
 function notices(l){let seen=0;try{seen=+localStorage.getItem('seen')||0}catch(x){}const n=l.filter(x=>(x.createdAt?.seconds||0)>seen);latest=l[0]?.createdAt?.seconds||0;$('#nt').hidden=!n.length;$('#nt').innerHTML=n.length?'<b>Message from Edanhub</b>'+n.map(x=>`<p style="margin:6px 0">${esc(x.text)}</p>`).join('')+'<button type="button" class="btn dk" id="ntOk" style="width:100%">Got it</button>':'';$('#nb').hidden=!n.length;$('#nb').textContent=n.length;if(n.length&&!$('#ag').open)$('#ag').showModal()}
 $('#nt').onclick=e=>{if(e.target.id==='ntOk'){try{localStorage.setItem('seen',latest)}catch(x){}$('#nt').hidden=true;$('#nb').hidden=true}};
 function fillProf(){if(!user)return;whoTxt();
@@ -385,12 +384,12 @@ $('#vs').onclick=()=>fb.Au.sendEmailVerification(user).then(()=>{$('#vs').textCo
 $('#vr').onclick=async()=>{await user.reload();authUI()};
 (async()=>{authUI();if(!LIVE)return;
 const V='10.12.2',u=n=>`https://www.gstatic.com/firebasejs/${V}/firebase-${n}.js`;
-const [A,Au,F,M]=await Promise.all([import(u('app')),import(u('auth')),import(u('firestore')),import(u('messaging')).catch(()=>null)]);
-const app=A.initializeApp(CFG.firebase);fb={Au,F,M,app,auth:Au.getAuth(app),db:F.getFirestore(app)};
+const [A,Au,F]=await Promise.all([import(u('app')),import(u('auth')),import(u('firestore'))]);
+const app=A.initializeApp(CFG.firebase);fb={Au,F,app,auth:Au.getAuth(app),db:F.getFirestore(app)};
 Au.onAuthStateChanged(fb.auth,async x=>{user=x;prof={};allow=FREE;if(unNt){unNt();unNt=null}if(unMy){unMy();unMy=null}if(unPl){unPl();unPl=null}if(unAg){unAg();unAg=null}$('#my').innerHTML='';authUI();if(!x)return;
 F.setDoc(F.doc(fb.db,'agents',x.uid),{email:x.email.toLowerCase()},{merge:true}).catch(()=>{});
 unAg=F.onSnapshot(F.doc(fb.db,'agents',x.uid),g=>{prof=g.exists()?g.data():{};fillProf()},()=>{});
-unPl=F.onSnapshot(F.doc(fb.db,'plans',x.uid),p=>{const d=p.exists()?p.data():{},end=d.activated&&d.activated.toMillis?d.activated.toMillis()+30*864e5:0,on=Date.now()<end,tier=d.tier||'paid',planLimit=Number(d.limit),validPlan=tier==='starter'&&planLimit===10||tier==='pro'&&planLimit===15;allow=on&&validPlan?planLimit:FREE;$('#planStatus').textContent=on&&validPlan?`Current plan: ${tier.toUpperCase()} (${allow} live rooms) · until ${new Date(end).toLocaleDateString()}`:end?`Your ${tier.toUpperCase()} plan has expired or is invalid. Free plan: ${FREE} live rooms.`:`Current plan: Free (${FREE} live rooms)`;whoTxt()},()=>{});
+unPl=F.onSnapshot(F.doc(fb.db,'plans',x.uid),p=>{const d=p.exists()?p.data():{},end=d.activated&&d.activated.toMillis?d.activated.toMillis()+30*864e5:0,on=Date.now()<end,tier=d.tier||'paid',planLimit=Number(d.limit),validPlan=tier==='starter'&&planLimit===10||tier==='pro'&&planLimit===15;allow=on&&validPlan?planLimit:FREE;$('#planStatus').textContent=on&&validPlan?`Current plan: ${tier.toUpperCase()} (${rl(allow)}) · until ${new Date(end).toLocaleDateString()}`:end?`Your ${tier.toUpperCase()} plan has expired or is invalid. Free plan: ${rl(FREE)}.`:`Current plan: Free (${rl(FREE)})`;whoTxt()},()=>{});
 unNt=F.onSnapshot(F.query(F.collection(fb.db,'notices'),F.orderBy('createdAt','desc'),F.limit(3)),q=>notices(q.docs.map(d=>d.data())),()=>{});
 unMy=F.onSnapshot(F.query(F.collection(fb.db,'rooms'),F.where('uid','==',x.uid)),q=>myRooms(q.docs.map(d=>({id:d.id,...d.data()}))))});
 F.onSnapshot(F.query(F.collection(fb.db,'rooms'),F.orderBy('createdAt','desc'),F.limit(60)),s=>{rooms=s.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.status!=='rented');loaded=true;show()},()=>{loaded=true;show()})})();
