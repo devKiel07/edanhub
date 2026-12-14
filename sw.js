@@ -1,4 +1,4 @@
-const C='efiehub-v7',S=['./','./index.html'];
+const C='efiehub-v8',S=['./','./index.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(S)));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
@@ -16,12 +16,13 @@ firebase.initializeApp({
 });
 
 firebase.messaging().onBackgroundMessage(payload => {
-  const title = payload.notification?.title || 'New room on Edanhub';
+  const d = payload.data || {};
+  const title = payload.notification?.title || d.title || 'New room on Edanhub';
   self.registration.showNotification(title, {
-    body: payload.notification?.body || 'Tap to view the new listing in Accra.',
+    body: payload.notification?.body || d.body || 'Tap to view the new listing in Accra.',
     icon: './icon-192.png',
     badge: './icon-192.png',
-    data: { url: './' }
+    data: { url: d.url || './' }
   });
 });
 
