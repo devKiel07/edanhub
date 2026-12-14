@@ -101,84 +101,39 @@ dialog[open]{animation:pop .25s ease}dialog[open]::backdrop{animation:fade .25s 
 #fab svg{width:20px;height:20px}
 [hidden]{display:none!important}
 /* Edanhub — modern property rental marketplace refresh */
-:root{
-  --g:#e3b752;--br:#77520e;--ink:#34270f;--cr:#fbf7ec;
-  --ln:#eadfc7;--mu:#75684f;--gd:#9a6b10;
-}
+:root{--g:#e3b752;--br:#77520e;--ink:#34270f;--cr:#fbf7ec;--ln:#eadfc7;--mu:#75684f;--gd:#9a6b10}
 html{scroll-behavior:smooth}
-body{
-  background:#fcfaf5;color:var(--ink);
-  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  line-height:1.55;padding-bottom:88px
-}
+body{background:#fcfaf5;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;padding-bottom:88px}
 .w{max-width:1200px;padding-left:clamp(18px,4vw,48px);padding-right:clamp(18px,4vw,48px)}
-header{
-  background:rgba(255,255,255,.96);border-bottom:1px solid var(--ln);
-  backdrop-filter:blur(16px);box-shadow:0 2px 14px rgba(52,39,15,.045)
-}
+header{background:rgba(255,255,255,.96);border-bottom:1px solid var(--ln);backdrop-filter:blur(16px);box-shadow:0 2px 14px rgba(52,39,15,.045)}
 header .w{height:74px}
 .lg{font-size:22px;letter-spacing:-.7px;color:var(--br);gap:11px}
 .lg img{height:43px;width:43px;border-radius:13px;object-fit:cover}
-.btn{
-  border:1px solid var(--ln);border-radius:12px;background:#fff;color:var(--br);
-  font-weight:650;min-height:46px;padding:0 18px;
-  transition:transform .18s,box-shadow .18s,background .18s
-}
+.btn{border:1px solid var(--ln);border-radius:12px;background:#fff;color:var(--br);font-weight:650;min-height:46px;padding:0 18px;transition:transform .18s,box-shadow .18s,background .18s}
 .btn.dk{background:var(--br);border-color:var(--br);color:#fff}
 .btn.gd{background:var(--g);border-color:var(--g);color:var(--ink)}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(119,82,14,.12)}
 header .btn{min-height:42px;padding:0 15px}
 main.w{position:relative;padding-top:48px}
-main.w:before{
-  content:"FIND YOUR NEXT HOME IN GHANA";
-  display:block;position:relative;z-index:1;
-  color:var(--gd);font-size:11px;font-weight:800;letter-spacing:2px;
-  margin:0 0 15px
-}
-main.w:after{
-  content:"";position:absolute;z-index:0;top:0;left:50%;
-  transform:translateX(-50%);width:100vw;height:485px;
-  background:
-    radial-gradient(ellipse at 88% 8%,rgba(227,183,82,.16),transparent 38%),
-    linear-gradient(90deg,rgba(252,250,245,.96) 0%,rgba(252,250,245,.86) 45%,rgba(252,250,245,.52) 100%),
-    url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85") center 48%/cover no-repeat;
-  background-color:#fbf7ec;
-  border-radius:0 0 30px 30px
-}
+main.w:before{content:"FIND YOUR NEXT HOME IN GHANA";display:block;position:relative;z-index:1;color:var(--gd);font-size:11px;font-weight:800;letter-spacing:2px;margin:0 0 15px}
+main.w:after{content:"";position:absolute;z-index:0;top:0;left:50%;transform:translateX(-50%);width:100vw;height:485px;background:radial-gradient(ellipse at 88% 8%,rgba(227,183,82,.16),transparent 38%),linear-gradient(90deg,rgba(252,250,245,.96) 0%,rgba(252,250,245,.86) 45%,rgba(252,250,245,.52) 100%),url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85") center 48%/cover no-repeat;background-color:#fbf7ec;border-radius:0 0 30px 30px}
 main.w>*{position:relative;z-index:1}
-h1{
-  color:var(--ink);font-size:clamp(42px,6.5vw,70px);line-height:1.02;
-  letter-spacing:-2.8px;margin:0 0 18px;max-width:720px
-}
+h1{color:var(--ink);font-size:clamp(42px,6.5vw,70px);line-height:1.02;letter-spacing:-2.8px;margin:0 0 18px;max-width:720px}
 h1 em{color:var(--gd);font-style:normal}
 .sub{color:var(--mu);font-size:17px;line-height:1.7;max-width:550px;margin:0 0 28px}
-.sr{
-  background:rgba(255,255,255,.94);border:1px solid #fff;
-  border-radius:19px;padding:11px;display:grid;
-  grid-template-columns:1fr 1fr auto;gap:10px;max-width:930px;
-  box-shadow:0 18px 45px rgba(119,82,14,.12)
-}
-.f{
-  background:#fcfaf5;border:1px solid #f0e8d8;border-radius:12px;
-  padding:10px 14px;color:var(--mu);font-size:12px
-}
+.sr{background:rgba(255,255,255,.94);border:1px solid #fff;border-radius:19px;padding:11px;display:grid;grid-template-columns:1fr 1fr auto;gap:10px;max-width:930px;box-shadow:0 18px 45px rgba(119,82,14,.12)}
+.f{background:#fcfaf5;border:1px solid #f0e8d8;border-radius:12px;padding:10px 14px;color:var(--mu);font-size:12px}
 .f select,.f input{color:var(--ink);font-weight:650;font-size:15px;min-height:30px}
 .sr .btn{min-height:60px;min-width:165px;border-radius:13px}
 .chips{gap:9px;margin:22px 0 0}
-.chip{
-  background:rgba(255,255,255,.72);border:1px solid #e8d8b7;
-  color:var(--br);border-radius:999px;padding:8px 15px;font-weight:600;
-  backdrop-filter:blur(8px)
-}
+.chip{background:rgba(255,255,255,.72);border:1px solid #e8d8b7;color:var(--br);border-radius:999px;padding:8px 15px;font-weight:600;backdrop-filter:blur(8px)}
 .chip:hover{background:var(--g);color:var(--ink)}
 .hd{margin:58px 0 19px;align-items:center}
 .hd h2{font-size:29px;letter-spacing:-1px;color:var(--ink)}
 #cnt{font-size:13px;color:var(--br);background:#f5ecd9;padding:6px 11px;border-radius:999px}
+#cnt:empty{display:none}
 #list{grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:22px}
-.card{
-  border:1px solid var(--ln);border-radius:19px;background:#fff;
-  box-shadow:0 5px 18px rgba(52,39,15,.05);overflow:hidden
-}
+.card{border:1px solid var(--ln);border-radius:19px;background:#fff;box-shadow:0 5px 18px rgba(52,39,15,.05);overflow:hidden}
 .md>img,.md>video,.ph{height:225px}
 .md>img,.md>video{object-fit:cover}
 .ph{background:var(--cr)}
@@ -206,140 +161,125 @@ form input,form select,form textarea{border:1px solid var(--ln);border-radius:11
 #fab{background:var(--br);color:var(--g);box-shadow:0 8px 24px rgba(119,82,14,.24)}
 #nb{background:#c0392b}
 @media(max-width:700px){
-  header .w{height:66px}
-  .lg{font-size:20px;gap:8px}
-  .lg img{height:38px;width:38px}
-  #ctBtn{min-height:40px;padding:0 10px;font-size:13px;white-space:nowrap}
-  #notifyBtn,#agentBtn{width:40px!important;height:40px;min-height:40px;padding:0}
-  #notifyBtn .notify-label{display:none}
-  main.w{padding-top:30px}
-  main.w:before{font-size:10px;margin-bottom:13px}
-  main.w:after{
-    height:535px;border-radius:0 0 23px 23px;
-    background:
-      linear-gradient(180deg,rgba(252,250,245,.93) 0%,rgba(252,250,245,.82) 62%,rgba(252,250,245,.62) 100%),
-      url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80") 58% center/cover no-repeat;
-  }
-  h1{font-size:clamp(39px,10vw,51px);letter-spacing:-1.9px}
-  .sub{font-size:15px;line-height:1.65;max-width:420px}
-  .sr{grid-template-columns:1fr;gap:8px;padding:10px}
-  .f{min-height:64px}
-  .sr .btn{width:100%;min-height:53px}
-  .chips{margin-top:17px}
-  .chip{font-size:13px;padding:7px 12px}
-  .hd{margin-top:43px}
-  .hd h2{font-size:24px}
-  #list{grid-template-columns:1fr;gap:16px}
-  .md>img,.md>video,.ph{height:220px}
-  .b{padding:16px}
-  footer.site-footer{margin-top:42px;padding:24px 20px;border-radius:20px}
-  .ft-top,.ft-bottom{align-items:flex-start;flex-direction:column}
-  .ft-top{gap:20px}
-  .ft-links{flex-wrap:wrap}
-  .ft-bottom{gap:7px}
+header .w{height:66px}
+.lg{font-size:20px;gap:8px}
+.lg img{height:38px;width:38px}
+#ctBtn{min-height:40px;padding:0 10px;font-size:13px;white-space:nowrap}
+#notifyBtn,#agentBtn{width:40px!important;height:40px;min-height:40px;padding:0}
+#notifyBtn .notify-label{display:none}
+main.w{padding-top:30px}
+main.w:before{font-size:10px;margin-bottom:13px}
+main.w:after{height:535px;border-radius:0 0 23px 23px;background:linear-gradient(180deg,rgba(252,250,245,.93) 0%,rgba(252,250,245,.82) 62%,rgba(252,250,245,.62) 100%),url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80") 58% center/cover no-repeat}
+h1{font-size:clamp(39px,10vw,51px);letter-spacing:-1.9px}
+.sub{font-size:15px;line-height:1.65;max-width:420px}
+.sr{grid-template-columns:1fr;gap:8px;padding:10px}
+.f{min-height:64px}
+.sr .btn{width:100%;min-height:53px}
+.chips{margin-top:17px}
+.chip{font-size:13px;padding:7px 12px}
+.hd{margin-top:43px}
+.hd h2{font-size:24px}
+#list{grid-template-columns:1fr;gap:16px}
+.md>img,.md>video,.ph{height:220px}
+.b{padding:16px}
+footer.site-footer{margin-top:42px;padding:24px 20px;border-radius:20px}
+.ft-top,.ft-bottom{align-items:flex-start;flex-direction:column}
+.ft-top{gap:20px}
+.ft-links{flex-wrap:wrap}
+.ft-bottom{gap:7px}
 }
 @media(max-width:360px){
-  .lg{font-size:19px;gap:7px}
-  .lg img{height:36px;width:36px}
-  #ctBtn{min-height:38px;padding:0 7px;font-size:12px}
-  #notifyBtn,#agentBtn{width:36px!important;height:36px;min-height:36px}
-  header .w>div{gap:5px!important}
+.lg{font-size:19px;gap:7px}
+.lg img{height:36px;width:36px}
+#ctBtn{min-height:38px;padding:0 7px;font-size:12px}
+#notifyBtn,#agentBtn{width:36px!important;height:36px;min-height:36px}
+header .w>div{gap:5px!important}
 }
 @media(min-width:900px){main.w{padding-top:54px}}
 </style>
 </head>
 <body>
 <header><div class="w">
-  <a class="lg" href="./"><img src="icon-192.png" alt="">Edanhub</a>
-  <div style="display:flex;gap:8px"><button class="btn" id="ctBtn">Contact us</button><button class="btn" id="notifyBtn" type="button" aria-label="Room alerts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span class="notify-label">Room alerts</span></button><button class="btn dk" id="agentBtn" aria-label="Agent account" style="position:relative;width:44px;padding:0;border-radius:50%"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span id="nb" hidden></span></button></div>
+<a class="lg" href="./"><img src="icon-192.png" alt="">Edanhub</a>
+<div style="display:flex;gap:8px"><button class="btn" id="ctBtn">Contact us</button><button class="btn" id="notifyBtn" type="button" aria-label="Room alerts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span class="notify-label">Room alerts</span></button><button class="btn dk" id="agentBtn" aria-label="Agent account" style="position:relative;width:44px;padding:0;border-radius:50%"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span id="nb" hidden></span></button></div>
 </div></header>
 <main class="w">
-  <h1>A place to call<br><em>home</em> is waiting.</h1>
-  <p class="sub">Explore rooms and apartments across Accra. Compare prices, view photos and connect directly with agents.</p>
-  <div class="sr">
-    <label class="f">Location<select id="a"></select></label>
-    <label class="f">Room type<select id="t"></select></label>
-    <button class="btn gd" id="go">Search rooms</button>
-  </div>
-  <div class="chips" id="chips"></div>
-  <div class="hd"><h2>Available rooms</h2><span id="cnt"></span></div>
-  <div id="list"></div>
-  <footer class="site-footer">
-    <div class="ft-top">
-      <div class="ft-brand">
-        <a class="ft-logo" href="./">Edanhub</a>
-        <p>Discover rooms, compare options and connect with agents directly.</p>
-      </div>
-      <nav class="ft-links" aria-label="Footer">
-        <a href="#list">Browse rooms</a>
-        <button class="ft-contact" id="footerContactBtn" type="button">Contact us</button>
-      </nav>
-    </div>
-    <div class="ft-bottom"><span>© Edanhub</span><p>Safety first: Never pay an agent before you have seen the room.</p></div>
-  </footer>
+<h1>A place to call<br><em>home</em> is waiting.</h1>
+<p class="sub">Explore rooms and apartments across Accra. Compare prices, view photos and connect directly with agents.</p>
+<div class="sr">
+<label class="f">Location<select id="a"></select></label>
+<label class="f">Room type<select id="t"></select></label>
+<button class="btn gd" id="go">Search rooms</button>
+</div>
+<div class="chips" id="chips"></div>
+<div class="hd"><h2>Available rooms</h2><span id="cnt"></span></div>
+<div id="list"></div>
+<footer class="site-footer">
+<div class="ft-top">
+<div class="ft-brand"><a class="ft-logo" href="./">Edanhub</a><p>Discover rooms, compare options and connect with agents directly.</p></div>
+<nav class="ft-links" aria-label="Footer"><a href="#list">Browse rooms</a><button class="ft-contact" id="footerContactBtn" type="button">Contact us</button></nav>
+</div>
+<div class="ft-bottom"><span>© Edanhub</span><p>Safety first: Never pay an agent before you have seen the room.</p></div>
+</footer>
 </main>
 <button id="fab" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>Install app</button>
 <dialog id="ins"><div class="dc">
-  <button class="x" aria-label="Close" data-c="ins">×</button>
-  <h2>Install Edanhub</h2><p>Add Edanhub to your device to open it like a normal app.</p>
-  <div class="tabs" role="tablist">
-    <button class="btn" data-os="ios">iPhone</button><button class="btn" data-os="and">Android</button><button class="btn" data-os="pc">Laptop</button></div>
-  <ol data-p="ios"><li>Open Edanhub in <b>Safari</b>. Other browsers on iPhone can't install apps.</li><li>Tap the <b>Share</b> button (square with an arrow) at the bottom of the screen.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. The Edanhub icon now sits on your home screen.</li></ol>
-  <ol data-p="and"><li>Open Edanhub in <b>Chrome</b>.</li><li>Tap the <b>⋮</b> menu in the top right.</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>).</li><li>Tap <b>Install</b> to confirm.</li></ol>
-  <ol data-p="pc"><li>Open Edanhub in <b>Chrome</b> or <b>Edge</b>.</li><li>Click the <b>install icon</b> at the right end of the address bar (a screen with a small arrow).</li><li>No icon? Open the browser menu and choose <b>Install Edanhub</b> (Edge: <b>Apps</b> then <b>Install this site as an app</b>).</li><li>Click <b>Install</b>. On a Mac with Safari, use <b>File</b> then <b>Add to Dock</b>.</li></ol>
-  <button class="btn gd" id="inow" hidden style="width:100%">Install now</button>
+<button class="x" aria-label="Close" data-c="ins">×</button>
+<h2>Install Edanhub</h2><p>Add Edanhub to your device to open it like a normal app.</p>
+<div class="tabs" role="tablist"><button class="btn" data-os="ios">iPhone</button><button class="btn" data-os="and">Android</button><button class="btn" data-os="pc">Laptop</button></div>
+<ol data-p="ios"><li>Open Edanhub in <b>Safari</b>. Other browsers on iPhone can't install apps.</li><li>Tap the <b>Share</b> button (square with an arrow) at the bottom of the screen.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. The Edanhub icon now sits on your home screen.</li></ol>
+<ol data-p="and"><li>Open Edanhub in <b>Chrome</b>.</li><li>Tap the <b>⋮</b> menu in the top right.</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>).</li><li>Tap <b>Install</b> to confirm.</li></ol>
+<ol data-p="pc"><li>Open Edanhub in <b>Chrome</b> or <b>Edge</b>.</li><li>Click the <b>install icon</b> at the right end of the address bar (a screen with a small arrow).</li><li>No icon? Open the browser menu and choose <b>Install Edanhub</b> (Edge: <b>Apps</b> then <b>Install this site as an app</b>).</li><li>Click <b>Install</b>. On a Mac with Safari, use <b>File</b> then <b>Add to Dock</b>.</li></ol>
+<button class="btn gd" id="inow" hidden style="width:100%">Install now</button>
 </div></dialog>
 <dialog id="ct"><div class="dc"><button class="x" aria-label="Close" data-c="ct">×</button><h2>Contact us</h2><p>Questions, more rooms or featured listings? Reach us directly.</p><div class="act"><a class="btn" id="ctCall">Call</a><a class="btn dk" id="ctWa" target="_blank" rel="noopener">WhatsApp</a></div></div></dialog>
 <dialog id="alertDlg"><div class="dc">
-  <button class="x" aria-label="Close" data-c="alertDlg">×</button><h2>Room alerts</h2><p>Get a notification when a matching room is listed. You can turn alerts off any time.</p>
-  <label>Location<select id="alertArea"></select></label><label>Room type<select id="alertType"></select></label>
-  <p class="msg" id="alertMsg"></p><button type="button" class="btn gd" id="alertToggle" style="width:100%">Enable alerts</button>
+<button class="x" aria-label="Close" data-c="alertDlg">×</button><h2>Room alerts</h2><p>Get a notification when a matching room is listed. You can turn alerts off any time.</p>
+<label>Location<select id="alertArea"></select></label><label>Room type<select id="alertType"></select></label>
+<p class="msg" id="alertMsg"></p><button type="button" class="btn gd" id="alertToggle" style="width:100%">Enable alerts</button>
 </div></dialog>
 <dialog id="ag"><div class="dc">
-  <button class="x" aria-label="Close" data-c="ag">×</button>
-  <div id="off" hidden><h2>Agent accounts</h2><p>This demo is not connected to a database yet.</p><div class="note">Add your Firebase and Cloudinary keys at the top of the script in <b>index.html</b>, then agents can sign up and post rooms.</div></div>
-  <div id="auth" hidden><h2>Agent account</h2><p>Log in or sign up to post rooms.</p>
-    <div class="tabs"><button class="btn on" data-m="in">Log in</button><button class="btn" data-m="up">Sign up</button></div>
-    <form id="af"><label id="nm" hidden>Full name<input name="name" autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password<input name="pw" type="password" minlength="6" required autocomplete="current-password"></label><p class="msg" id="am"></p><button class="btn dk" id="asub">Log in</button></form><button type="button" class="btn" id="fp" style="width:100%;margin-top:8px">Forgot password?</button></div>
-  <div id="post" hidden><h2>Your agent account</h2><p id="who"></p>
-    <div class="note" id="vb" hidden>Verify your email before posting. We sent a link to your inbox.<button type="button" class="btn dk" id="vr" style="margin-top:8px;width:100%">I've verified, continue</button><button type="button" class="btn" id="vs" style="margin-top:8px;width:100%">Resend email</button></div>
-    <div class="note" id="nt" hidden></div>
-    <div class="tabs"><button class="btn on" data-v="new">Post</button><button class="btn" data-v="my">My rooms</button><button class="btn" data-v="up">Upgrade</button><button class="btn" data-v="pr">Profile</button></div>
-    <form id="pf" data-vw="new"><label>Room type<select name="type" id="pt" required></select></label><label>Location<select name="area" id="pa" required></select></label><label>Price (GH₵ per month)<input name="price" inputmode="numeric" required></label><div><div style="font-size:13px;font-weight:600;color:var(--mu);margin-bottom:6px">Amenities (tick all that apply)</div><div class="ck" id="ck"></div></div><label>Phone number<input name="phone" type="tel" required placeholder="024 000 0000"></label><label>WhatsApp (optional)<input name="whatsapp" type="tel"></label><label>Photo or video (video: 30 seconds max)<input name="file" type="file" accept="image/*,video/*"></label><p class="msg" id="pm"></p><button class="btn gd">Publish room</button></form>
-    <div id="my" data-vw="my" hidden></div>
-    <div id="upg" data-vw="up" hidden>
-      <p class="note" id="planStatus">Current plan: Free (3 live rooms)</p>
-      <p class="note">Pay via Mobile Money or card on Paystack using <b id="payEmail">your Edanhub email</b>. Contact Edanhub after payment; your room limit changes once payment is verified.</p>
-      <div class="plan-card"><div><span class="plan-badge">MOST POPULAR</span><b>Starter · 10 live rooms</b><small>GH₵ 50 / month · Ideal for active agents</small></div><a class="btn gd" id="linkStarter" target="_blank" rel="noopener">GH₵ 50</a></div>
-      <div class="plan-card"><div><b>Pro · 15 live rooms</b><small>GH₵ 100 / month · Maximum room slots</small></div><a class="btn gd" id="linkPro" target="_blank" rel="noopener">GH₵ 100</a></div>
-      <div class="plan-card" id="verBox"><div><b>Verified Agent Badge</b><small>GH₵ 30 one-time · Shows Verified on all rooms</small></div><a class="btn dk" id="linkVerified" target="_blank" rel="noopener">GH₵ 30</a></div>
-      <p class="note" id="verActive" hidden>✓ Your account has the <b>Verified Agent</b> badge.</p>
-    </div>
-    <form id="prf" data-vw="pr" hidden><label>Full name<input name="name"></label><label>Agency name (optional)<input name="agency"></label><label>Phone number<input name="phone" type="tel"></label><label>WhatsApp number<input name="whatsapp" type="tel"></label><p class="msg" id="rm"></p><button class="btn gd">Save profile</button></form>
-    <button class="btn" id="out" style="width:100%;margin-top:10px">Log out</button></div>
+<button class="x" aria-label="Close" data-c="ag">×</button>
+<div id="off" hidden><h2>Agent accounts</h2><p>This demo is not connected to a database yet.</p><div class="note">Add your Firebase and Cloudinary keys at the top of the script in <b>index.html</b>, then agents can sign up and post rooms.</div></div>
+<div id="auth" hidden><h2>Agent account</h2><p>Log in or sign up to post rooms.</p>
+<div class="tabs"><button class="btn on" data-m="in">Log in</button><button class="btn" data-m="up">Sign up</button></div>
+<form id="af"><label id="nm" hidden>Full name<input name="name" autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password<input name="pw" type="password" minlength="6" required autocomplete="current-password"></label><p class="msg" id="am"></p><button class="btn dk" id="asub">Log in</button></form><button type="button" class="btn" id="fp" style="width:100%;margin-top:8px">Forgot password?</button></div>
+<div id="post" hidden><h2>Your agent account</h2><p id="who"></p>
+<div class="note" id="vb" hidden>Verify your email before posting. We sent a link to your inbox.<button type="button" class="btn dk" id="vr" style="margin-top:8px;width:100%">I've verified, continue</button><button type="button" class="btn" id="vs" style="margin-top:8px;width:100%">Resend email</button></div>
+<div class="note" id="nt" hidden></div>
+<div class="tabs"><button class="btn on" data-v="new">Post</button><button class="btn" data-v="my">My rooms</button><button class="btn" data-v="up">Upgrade</button><button class="btn" data-v="pr">Profile</button></div>
+<form id="pf" data-vw="new"><label>Room type<select name="type" id="pt" required></select></label><label>Location<select name="area" id="pa" required></select></label><label>Price (GH₵ per month)<input name="price" inputmode="numeric" required></label><div><div style="font-size:13px;font-weight:600;color:var(--mu);margin-bottom:6px">Amenities (tick all that apply)</div><div class="ck" id="ck"></div></div><label>Phone number<input name="phone" type="tel" required placeholder="024 000 0000"></label><label>WhatsApp (optional)<input name="whatsapp" type="tel"></label><label>Photo or video (video: 30 seconds max)<input name="file" type="file" accept="image/*,video/*"></label><p class="msg" id="pm"></p><button class="btn gd">Publish room</button></form>
+<div id="my" data-vw="my" hidden></div>
+<div id="upg" data-vw="up" hidden>
+<p class="note" id="planStatus">Current plan: Free (3 live rooms)</p>
+<p class="note">Pay via Mobile Money or card on Paystack using <b id="payEmail">your Edanhub email</b>. Contact Edanhub after payment; your room limit changes once payment is verified.</p>
+<div class="plan-card"><div><span class="plan-badge">MOST POPULAR</span><b>Starter · 10 live rooms</b><small>GH₵ 50 / month · Ideal for active agents</small></div><a class="btn gd" id="linkStarter" target="_blank" rel="noopener">GH₵ 50</a></div>
+<div class="plan-card"><div><b>Pro · 15 live rooms</b><small>GH₵ 100 / month · Maximum room slots</small></div><a class="btn gd" id="linkPro" target="_blank" rel="noopener">GH₵ 100</a></div>
+<div class="plan-card" id="verBox"><div><b>Verified Agent Badge</b><small>GH₵ 30 one-time · Shows Verified on all rooms</small></div><a class="btn dk" id="linkVerified" target="_blank" rel="noopener">GH₵ 30</a></div>
+<p class="note" id="verActive" hidden>✓ Your account has the <b>Verified Agent</b> badge.</p>
+</div>
+<form id="prf" data-vw="pr" hidden><label>Full name<input name="name"></label><label>Agency name (optional)<input name="agency"></label><label>Phone number<input name="phone" type="tel"></label><label>WhatsApp number<input name="whatsapp" type="tel"></label><p class="msg" id="rm"></p><button class="btn gd">Save profile</button></form>
+<button class="btn" id="out" style="width:100%;margin-top:10px">Log out</button></div>
 </div></dialog>
 <script type="module">
 const CFG={
-  firebase:{apiKey:"AIzaSyDOFi04PfQHfjNmPBtFS2PELDCP4HNAgtc",authDomain:"efiehub-ef63a.firebaseapp.com",projectId:"efiehub-ef63a",appId:"1:211101336380:web:d967eb47f10f56a1ce1439"},
-  cloudinary:{cloudName:"k3rr8atx",uploadPreset:"efiehub_rooms"},
-  vapidKey:"BNjDYLr9VwgurQry0vxTwjP0FaqSZ4bLltz7fztkev-rV_VDzPujMKujTMktGOw3kGIu3r8ClsJms7TmggkXhSQ",
-  notifyWebhook:"https://edanhub-push.ezekieltagoe20.workers.dev/",
-  paystackLinks:{
-    starter:"https://paystack.shop/pay/n8ol0jcgv5",
-    pro:"https://paystack.shop/pay/neeskh5vu8",
-    verified:"https://paystack.shop/pay/511t-aia79"
-  },
-  owner:{phone:"0553916228"}
+firebase:{apiKey:"AIzaSyDOFi04PfQHfjNmPBtFS2PELDCP4HNAgtc",authDomain:"efiehub-ef63a.firebaseapp.com",projectId:"efiehub-ef63a",appId:"1:211101336380:web:d967eb47f10f56a1ce1439"},
+cloudinary:{cloudName:"k3rr8atx",uploadPreset:"efiehub_rooms"},
+vapidKey:"BNjDYLr9VwgurQry0vxTwjP0FaqSZ4bLltz7fztkev-rV_VDzPujMKujTMktGOw3kGIu3r8ClsJms7TmggkXhSQ",
+notifyWebhook:"https://edanhub-push.ezekieltagoe20.workers.dev/",
+paystackLinks:{starter:"https://paystack.shop/pay/n8ol0jcgv5",pro:"https://paystack.shop/pay/neeskh5vu8",verified:"https://paystack.shop/pay/511t-aia79"},
+owner:{phone:"0553916228"}
 };
 const LIVE=!CFG.firebase.apiKey.startsWith("YOUR");
 const AREAS=["East Legon","Madina","Kasoa","Osu","Tema","Dansoman","Lapaz","Spintex","Adenta","Achimota","Kasoa","Teshie","Haatso","Kanda"].filter((v,i,a)=>a.indexOf(v)===i).sort();
 const TYPES=["Single room","Chamber and hall","Self-contained","2-bedroom apartment","3-bedroom apartment","4-bedroom apartment"];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let rooms=[
-  {type:"Self-contained",area:"Madina",price:900,agent:"Sample agent",phone:"0240000000",verified:true},
-  {type:"Chamber and hall",area:"East Legon",price:1500,agent:"Sample agent",phone:"0240000000"},
-  {type:"Single room",area:"Kasoa",price:600,agent:"Sample agent",phone:"0240000000"}];
+let loaded=!LIVE;
+let rooms=!LIVE?[
+{type:"Self-contained",area:"Madina",price:900,agent:"Sample agent",phone:"0240000000",verified:true},
+{type:"Chamber and hall",area:"East Legon",price:1500,agent:"Sample agent",phone:"0240000000"},
+{type:"Single room",area:"Kasoa",price:600,agent:"Sample agent",phone:"0240000000"}]:[];
 const FREE=3;let fb={},user=null,prof={},unMy=null,unNt=null,unPl=null,unAg=null,allow=FREE,myLive=0,latest=0;
 const opts=(a,first)=>(first?`<option value="">${first}</option>`:'')+a.map(x=>`<option>${x}</option>`).join('');
 $('#a').innerHTML=opts(AREAS,'All of Accra');$('#t').innerHTML=opts(TYPES,'Any type');
@@ -353,38 +293,38 @@ $('#alertArea').innerHTML='<option value="All">All of Accra</option>'+AREAS.map(
 $('#alertType').innerHTML=opts(TYPES,'Any room type');
 $('#notifyBtn').onclick=()=>{try{$('#alertArea').value=$('#a').value||'All';$('#alertType').value=$('#t').value;$('#alertToggle').textContent=localStorage.getItem('roomAlertToken')?'Turn off alerts':'Enable alerts'}catch(x){$('#alertMsg').textContent=x.message}$('#alertDlg').showModal()};
 $('#alertToggle').onclick=async()=>{
-  const b=$('#alertToggle'),m=$('#alertMsg');b.disabled=true;m.className='msg';m.textContent='';
-  try{
-    if(!LIVE)throw new Error('Room alerts are unavailable in demo mode.');
-    const saved=localStorage.getItem('roomAlertToken');
-    if(saved){
-      const M=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js');
-      const r=await fetch(CFG.notifyWebhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'unsubscribe',token:saved})});
-      const j=await r.json();if(!r.ok)throw new Error(j.error||'Could not turn alerts off.');
-      if(await M.isSupported())await M.deleteToken(M.getMessaging(fb.app));
-      localStorage.removeItem('roomAlertToken');b.textContent='Enable alerts';m.className='msg ok';m.textContent='Room alerts are off.';return
-    }
-    if(!('Notification'in window)||!('serviceWorker'in navigator))throw new Error('This browser cannot enable push notifications.');
-    const permission=await Notification.requestPermission();if(permission!=='granted')throw new Error('Allow notifications in your browser settings to receive room alerts.');
-    const M=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js');
-    if(!await M.isSupported())throw new Error('Push notifications are not supported by this browser.');
-    const registration=await navigator.serviceWorker.register('./sw.js');
-    const token=await M.getToken(M.getMessaging(fb.app),{vapidKey:CFG.vapidKey,serviceWorkerRegistration:registration});
-    if(!token)throw new Error('The browser did not provide a notification token. Please try again.');
-    const r=await fetch(CFG.notifyWebhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'subscribe',token,area:$('#alertArea').value||'All',type:$('#alertType').value||''})});
-    const j=await r.json();if(!r.ok)throw new Error(j.error||'Could not save your room alert.');
-    localStorage.setItem('roomAlertToken',token);b.textContent='Turn off alerts';m.className='msg ok';m.textContent='Alerts are on. We’ll notify you about matching rooms.'
-  }catch(x){m.className='msg';m.textContent=x.message}finally{b.disabled=false}
+const b=$('#alertToggle'),m=$('#alertMsg');b.disabled=true;m.className='msg';m.textContent='';
+try{
+if(!LIVE)throw new Error('Room alerts are unavailable in demo mode.');
+const saved=localStorage.getItem('roomAlertToken');
+if(saved){
+const M=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js');
+const r=await fetch(CFG.notifyWebhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'unsubscribe',token:saved})});
+const j=await r.json();if(!r.ok)throw new Error(j.error||'Could not turn alerts off.');
+if(await M.isSupported())await M.deleteToken(M.getMessaging(fb.app));
+localStorage.removeItem('roomAlertToken');b.textContent='Enable alerts';m.className='msg ok';m.textContent='Room alerts are off.';return
+}
+if(!('Notification'in window)||!('serviceWorker'in navigator))throw new Error('This browser cannot enable push notifications.');
+const permission=await Notification.requestPermission();if(permission!=='granted')throw new Error('Allow notifications in your browser settings to receive room alerts.');
+const M=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js');
+if(!await M.isSupported())throw new Error('Push notifications are not supported by this browser.');
+const registration=await navigator.serviceWorker.register('./sw.js');
+const token=await M.getToken(M.getMessaging(fb.app),{vapidKey:CFG.vapidKey,serviceWorkerRegistration:registration});
+if(!token)throw new Error('The browser did not provide a notification token. Please try again.');
+const r=await fetch(CFG.notifyWebhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'subscribe',token,area:$('#alertArea').value||'All',type:$('#alertType').value||''})});
+const j=await r.json();if(!r.ok)throw new Error(j.error||'Could not save your room alert.');
+localStorage.setItem('roomAlertToken',token);b.textContent='Turn off alerts';m.className='msg ok';m.textContent='Alerts are on. We’ll notify you about matching rooms.'
+}catch(x){m.className='msg';m.textContent=x.message}finally{b.disabled=false}
 };
 function card(r){
-  const m=r.media?(r.mediaType==='video'?`<video src="${esc(r.media)}" controls playsinline preload="metadata"></video>`:`<img src="${esc(r.media)}" alt="${esc(r.type)} in ${esc(r.area)}" loading="lazy">`):`<div class="ph"><img src="icon-192.png" alt=""></div>`;
-  const wa=String(r.whatsapp||r.phone||'').replace(/\D/g,'').replace(/^0/,'233');const am=(r.amenities||[]).map(x=>`<span>${esc(x)}</span>`).join('');
-  return `<article class="card"><div class="md">${m}<span class="av">Available</span></div><div class="b"><div class="pr">GH₵ ${Number(r.price).toLocaleString()} <small>/ month</small></div><h3>${esc(r.type)}</h3><p class="loc">${esc(r.area)}, Accra</p><div class="am">${am}</div><p class="ag">${esc(r.agent||'Agent')} ${r.verified?'<span class="vf">Verified</span>':''}</p><div class="act"><a class="btn" href="tel:${esc(r.phone)}">Call</a><a class="btn dk" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a></div></div></article>`}
+const m=r.media?(r.mediaType==='video'?`<video src="${esc(r.media)}" controls playsinline preload="metadata"></video>`:`<img src="${esc(r.media)}" alt="${esc(r.type)} in ${esc(r.area)}" loading="lazy">`):`<div class="ph"><img src="icon-192.png" alt=""></div>`;
+const wa=String(r.whatsapp||r.phone||'').replace(/\D/g,'').replace(/^0/,'233');const am=(r.amenities||[]).map(x=>`<span>${esc(x)}</span>`).join('');
+return `<article class="card"><div class="md">${m}<span class="av">Available</span></div><div class="b"><div class="pr">GH₵ ${Number(r.price).toLocaleString()} <small>/ month</small></div><h3>${esc(r.type)}</h3><p class="loc">${esc(r.area)}, Accra</p><div class="am">${am}</div><p class="ag">${esc(r.agent||'Agent')} ${r.verified?'<span class="vf">Verified</span>':''}</p><div class="act"><a class="btn" href="tel:${esc(r.phone)}">Call</a><a class="btn dk" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a></div></div></article>`}
 function show(){
-  const a=$('#a').value,t=$('#t').value;
-  const l=rooms.filter(r=>(!a||r.area===a)&&(!t||r.type===t));
-  $('#list').innerHTML=l.length?l.map(card).join(''):'<p class="empty">No rooms match yet. Try another area or a higher budget.</p>';
-  $('#cnt').textContent=l.length+(l.length===1?' room':' rooms')}
+const a=$('#a').value,t=$('#t').value;
+const l=rooms.filter(r=>(!a||r.area===a)&&(!t||r.type===t));
+$('#list').innerHTML=!loaded?'<p class="empty">Loading rooms…</p>':l.length?l.map(card).join(''):'<p class="empty">No rooms match yet. Try another area or room type.</p>';
+$('#cnt').textContent=!loaded?'':l.length+(l.length===1?' room':' rooms')}
 $('#go').onclick=show;$('#a').onchange=show;$('#t').onchange=show;
 $('#chips').onclick=e=>{const a=e.target.dataset.a;if(a){$('#a').value=a;show()}};
 show();
@@ -403,56 +343,56 @@ $('#agentBtn').onclick=()=>{authUI();$('#ag').showModal()};
 let mode='in';
 $$('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$('[data-m]').forEach(x=>x.classList.toggle('on',x===b));$('#nm').hidden=mode!=='up';$('#asub').textContent=mode==='up'?'Create account':'Log in';$('#am').textContent=''});
 $('#af').onsubmit=async e=>{e.preventDefault();const d=new FormData(e.target),m=$('#am');m.textContent='';
-  try{const A=fb.Au;
-  if(mode==='up'){
-    const c=await A.createUserWithEmailAndPassword(fb.auth,d.get('email'),d.get('pw'));
-    await A.updateProfile(c.user,{displayName:d.get('name')||'Agent'});
-    await fb.F.setDoc(fb.F.doc(fb.db,'agents',c.user.uid),{name:d.get('name')||'Agent',email:c.user.email.toLowerCase(),verified:false},{merge:true});
-    A.sendEmailVerification(c.user).catch(()=>{});
-  }
-  else await A.signInWithEmailAndPassword(fb.auth,d.get('email'),d.get('pw'));
-  e.target.reset()}catch(x){m.textContent=String(x.code||x.message).replace('auth/','').replace(/-/g,' ')}};
+try{const A=fb.Au;
+if(mode==='up'){
+const c=await A.createUserWithEmailAndPassword(fb.auth,d.get('email'),d.get('pw'));
+await A.updateProfile(c.user,{displayName:d.get('name')||'Agent'});
+await fb.F.setDoc(fb.F.doc(fb.db,'agents',c.user.uid),{name:d.get('name')||'Agent',email:c.user.email.toLowerCase(),verified:false},{merge:true});
+A.sendEmailVerification(c.user).catch(()=>{});
+}
+else await A.signInWithEmailAndPassword(fb.auth,d.get('email'),d.get('pw'));
+e.target.reset()}catch(x){m.textContent=String(x.code||x.message).replace('auth/','').replace(/-/g,' ')}};
 $('#out').onclick=()=>fb.Au.signOut(fb.auth);
 const dur=f=>new Promise((ok,no)=>{const v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=()=>{URL.revokeObjectURL(v.src);ok(v.duration)};v.onerror=()=>no(new Error('Could not read this video. Try another file.'));v.src=URL.createObjectURL(f)});
 async function up(f){const fd=new FormData();fd.append('file',f);fd.append('upload_preset',CFG.cloudinary.uploadPreset);
-  const r=await fetch(`https://api.cloudinary.com/v1_1/${CFG.cloudinary.cloudName}/auto/upload`,{method:'POST',body:fd});const j=await r.json();
-  if(!j.secure_url)throw new Error(j.error?.message||'Upload failed');return{url:j.secure_url,type:j.resource_type}}
+const r=await fetch(`https://api.cloudinary.com/v1_1/${CFG.cloudinary.cloudName}/auto/upload`,{method:'POST',body:fd});const j=await r.json();
+if(!j.secure_url)throw new Error(j.error?.message||'Upload failed');return{url:j.secure_url,type:j.resource_type}}
 $('#pf').onsubmit=async e=>{e.preventDefault();const d=new FormData(e.target),m=$('#pm'),submit=e.target.querySelector('button[type="submit"],button:not([type])');m.className='msg';m.textContent='Publishing…';if(submit)submit.disabled=true;
-  try{if(!user.emailVerified)throw new Error('Verify your email first, then tap I\'ve verified.');if(myLive>=allow)throw new Error('You have used all '+allow+' live rooms. Open the Upgrade tab to add more slots, or mark a room as rented.');let md={url:'',type:''};const f=d.get('file');if(f&&f.size){if(f.type.startsWith('video/')){if(f.size>60e6)throw new Error('Video is too large (60 MB max). Record in 1080p or trim it.');if(await dur(f)>31)throw new Error('Videos can be 30 seconds at most. Please trim yours.')}md=await up(f)}
-  const room={type:d.get('type'),area:d.get('area'),price:+String(d.get('price')).replace(/\D/g,''),phone:d.get('phone'),whatsapp:d.get('whatsapp')||'',media:md.url,mediaType:md.type,agent:prof.agency||user.displayName||'Agent',amenities:d.getAll('am')};
-  const roomId=fb.F.doc(fb.F.collection(fb.db,'rooms')).id,token=await user.getIdToken(true);
-  const r=await fetch(CFG.notifyWebhook,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({action:'createRoom',roomId,room})});
-  const result=await r.json();if(!r.ok)throw new Error(result.error||'Could not publish room.');
-  e.target.reset();fillProf();m.className='msg ok';m.textContent='Room published'}catch(x){m.textContent=x.message}finally{if(submit)submit.disabled=false}};
+try{if(!user.emailVerified)throw new Error('Verify your email first, then tap I\'ve verified.');if(myLive>=allow)throw new Error('You have used all '+allow+' live rooms. Open the Upgrade tab to add more slots, or mark a room as rented.');let md={url:'',type:''};const f=d.get('file');if(f&&f.size){if(f.type.startsWith('video/')){if(f.size>60e6)throw new Error('Video is too large (60 MB max). Record in 1080p or trim it.');if(await dur(f)>31)throw new Error('Videos can be 30 seconds at most. Please trim yours.')}md=await up(f)}
+const room={type:d.get('type'),area:d.get('area'),price:+String(d.get('price')).replace(/\D/g,''),phone:d.get('phone'),whatsapp:d.get('whatsapp')||'',media:md.url,mediaType:md.type,agent:prof.agency||user.displayName||'Agent',amenities:d.getAll('am')};
+const roomId=fb.F.doc(fb.F.collection(fb.db,'rooms')).id,token=await user.getIdToken(true);
+const r=await fetch(CFG.notifyWebhook,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({action:'createRoom',roomId,room})});
+const result=await r.json();if(!r.ok)throw new Error(result.error||'Could not publish room.');
+e.target.reset();fillProf();m.className='msg ok';m.textContent='Room published'}catch(x){m.textContent=x.message}finally{if(submit)submit.disabled=false}};
 function whoTxt(){if(user)$('#who').textContent='Signed in as '+(prof.agency||user.displayName||user.email)+(prof.verified?' ✓':'')+' · '+myLive+' of '+allow+' live rooms used'}
 function notices(l){let seen=0;try{seen=+localStorage.getItem('seen')||0}catch(x){}const n=l.filter(x=>(x.createdAt?.seconds||0)>seen);latest=l[0]?.createdAt?.seconds||0;$('#nt').hidden=!n.length;$('#nt').innerHTML=n.length?'<b>Message from Edanhub</b>'+n.map(x=>`<p style="margin:6px 0">${esc(x.text)}</p>`).join('')+'<button type="button" class="btn dk" id="ntOk" style="width:100%">Got it</button>':'';$('#nb').hidden=!n.length;$('#nb').textContent=n.length;if(n.length&&!$('#ag').open)$('#ag').showModal()}
 $('#nt').onclick=e=>{if(e.target.id==='ntOk'){try{localStorage.setItem('seen',latest)}catch(x){}$('#nt').hidden=true;$('#nb').hidden=true}};
 function fillProf(){if(!user)return;whoTxt();
-  $('#verBox').hidden=!!prof.verified;$('#verActive').hidden=!prof.verified;
-  const p=$('#prf').elements,f=$('#pf').elements;p.name.value=prof.name||user.displayName||'';p.agency.value=prof.agency||'';p.phone.value=prof.phone||'';p.whatsapp.value=prof.whatsapp||'';
-  if(!f.phone.value)f.phone.value=prof.phone||'';if(!f.whatsapp.value)f.whatsapp.value=prof.whatsapp||''}
+$('#verBox').hidden=!!prof.verified;$('#verActive').hidden=!prof.verified;
+const p=$('#prf').elements,f=$('#pf').elements;p.name.value=prof.name||user.displayName||'';p.agency.value=prof.agency||'';p.phone.value=prof.phone||'';p.whatsapp.value=prof.whatsapp||'';
+if(!f.phone.value)f.phone.value=prof.phone||'';if(!f.whatsapp.value)f.whatsapp.value=prof.whatsapp||''}
 function myRooms(l){myLive=l.filter(r=>r.status!=='rented').length;whoTxt();l.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-  $('#my').innerHTML=l.length?l.map(r=>{const rt=r.status==='rented';return `<div class="mr"><b>GH₵ ${Number(r.price).toLocaleString()}</b> ${esc(r.type)}<br><small>${esc(r.area)} · ${rt?'Rented (hidden)':'Live'}</small><div class="act"><button class="btn" data-id="${r.id}" data-k="st" data-s="${rt?'available':'rented'}">${rt?'Mark as available':'Mark as rented'}</button><button class="btn" data-id="${r.id}" data-k="del">Delete</button></div></div>`}).join(''):'<p class="note">You haven\'t posted a room yet.</p>'}
+$('#my').innerHTML=l.length?l.map(r=>{const rt=r.status==='rented';return `<div class="mr"><b>GH₵ ${Number(r.price).toLocaleString()}</b> ${esc(r.type)}<br><small>${esc(r.area)} · ${rt?'Rented (hidden)':'Live'}</small><div class="act"><button class="btn" data-id="${r.id}" data-k="st" data-s="${rt?'available':'rented'}">${rt?'Mark as available':'Mark as rented'}</button><button class="btn" data-id="${r.id}" data-k="del">Delete</button></div></div>`}).join(''):'<p class="note">You haven\'t posted a room yet.</p>'}
 $('#my').onclick=async e=>{const b=e.target.closest('button[data-id]');if(!b)return;const F=fb.F,ref=F.doc(fb.db,'rooms',b.dataset.id);
-  try{if(b.dataset.k==='st'&&b.dataset.s==='available'){if(myLive>=allow){setTab('up');return}const token=await user.getIdToken(true),r=await fetch(CFG.notifyWebhook,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({action:'setRoomAvailable',roomId:b.dataset.id})});const result=await r.json();if(!r.ok)throw new Error(result.error||'Could not make this room available.')}else if(b.dataset.k==='st')await F.updateDoc(ref,{status:b.dataset.s});else if(b.dataset.armed)await F.deleteDoc(ref);else{b.dataset.armed=1;b.textContent='Tap again to delete'}}catch(x){b.textContent=x.message||'Failed, try again'}};
+try{if(b.dataset.k==='st'&&b.dataset.s==='available'){if(myLive>=allow){setTab('up');return}const token=await user.getIdToken(true),r=await fetch(CFG.notifyWebhook,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({action:'setRoomAvailable',roomId:b.dataset.id})});const result=await r.json();if(!r.ok)throw new Error(result.error||'Could not make this room available.')}else if(b.dataset.k==='st')await F.updateDoc(ref,{status:b.dataset.s});else if(b.dataset.armed)await F.deleteDoc(ref);else{b.dataset.armed=1;b.textContent='Tap again to delete'}}catch(x){b.textContent=x.message||'Failed, try again'}};
 $$('[data-v]').forEach(b=>b.onclick=()=>setTab(b.dataset.v));
 $('#prf').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),m=$('#rm');m.className='msg';m.textContent='';
-  try{d.email=user.email.toLowerCase();await fb.F.setDoc(fb.F.doc(fb.db,'agents',user.uid),d,{merge:true});await fb.Au.updateProfile(user,{displayName:d.name||user.displayName});prof={...prof,...d};fillProf();m.className='msg ok';m.textContent='Profile saved'}catch(x){m.textContent=x.message}};
+try{d.email=user.email.toLowerCase();await fb.F.setDoc(fb.F.doc(fb.db,'agents',user.uid),d,{merge:true});await fb.Au.updateProfile(user,{displayName:d.name||user.displayName});prof={...prof,...d};fillProf();m.className='msg ok';m.textContent='Profile saved'}catch(x){m.textContent=x.message}};
 $('#fp').onclick=async()=>{const m=$('#am'),em=$('#af').elements.email.value;m.className='msg';if(!em){m.textContent='Enter your email above first';return}
-  try{await fb.Au.sendPasswordResetEmail(fb.auth,em);m.className='msg ok';m.textContent='Reset link sent. Check your inbox.'}catch(x){m.textContent=String(x.code||x.message).replace('auth/','').replace(/-/g,' ')}};
+try{await fb.Au.sendPasswordResetEmail(fb.auth,em);m.className='msg ok';m.textContent='Reset link sent. Check your inbox.'}catch(x){m.textContent=String(x.code||x.message).replace('auth/','').replace(/-/g,' ')}};
 $('#vs').onclick=()=>fb.Au.sendEmailVerification(user).then(()=>{$('#vs').textContent='Sent. Check your inbox'}).catch(()=>{$('#vs').textContent='Wait a minute, then retry'});
 $('#vr').onclick=async()=>{await user.reload();authUI()};
 (async()=>{authUI();if(!LIVE)return;
-  const V='10.12.2',u=n=>`https://www.gstatic.com/firebasejs/${V}/firebase-${n}.js`;
-  const [A,Au,F]=await Promise.all([import(u('app')),import(u('auth')),import(u('firestore'))]);
-  const app=A.initializeApp(CFG.firebase);fb={Au,F,app,auth:Au.getAuth(app),db:F.getFirestore(app)};
-  Au.onAuthStateChanged(fb.auth,async x=>{user=x;prof={};allow=FREE;if(unNt){unNt();unNt=null}if(unMy){unMy();unMy=null}if(unPl){unPl();unPl=null}if(unAg){unAg();unAg=null}$('#my').innerHTML='';authUI();if(!x)return;
-    F.setDoc(F.doc(fb.db,'agents',x.uid),{email:x.email.toLowerCase()},{merge:true}).catch(()=>{});
-    unAg=F.onSnapshot(F.doc(fb.db,'agents',x.uid),g=>{prof=g.exists()?g.data():{};fillProf()},()=>{});
-    unPl=F.onSnapshot(F.doc(fb.db,'plans',x.uid),p=>{const d=p.exists()?p.data():{},end=d.activated&&d.activated.toMillis?d.activated.toMillis()+30*864e5:0,on=Date.now()<end,tier=d.tier||'paid',planLimit=Number(d.limit),validPlan=tier==='starter'&&planLimit===10||tier==='pro'&&planLimit===15;allow=on&&validPlan?planLimit:FREE;$('#planStatus').textContent=on&&validPlan?`Current plan: ${tier.toUpperCase()} (${allow} live rooms) · until ${new Date(end).toLocaleDateString()}`:end?`Your ${tier.toUpperCase()} plan has expired or is invalid. Free plan: ${FREE} live rooms.`:`Current plan: Free (${FREE} live rooms)`;whoTxt()},()=>{});
-    unNt=F.onSnapshot(F.query(F.collection(fb.db,'notices'),F.orderBy('createdAt','desc'),F.limit(3)),q=>notices(q.docs.map(d=>d.data())),()=>{});
-    unMy=F.onSnapshot(F.query(F.collection(fb.db,'rooms'),F.where('uid','==',x.uid)),q=>myRooms(q.docs.map(d=>({id:d.id,...d.data()}))))});
-  F.onSnapshot(F.query(F.collection(fb.db,'rooms'),F.orderBy('createdAt','desc'),F.limit(60)),s=>{rooms=s.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.status!=='rented');show()})})();
+const V='10.12.2',u=n=>`https://www.gstatic.com/firebasejs/${V}/firebase-${n}.js`;
+const [A,Au,F]=await Promise.all([import(u('app')),import(u('auth')),import(u('firestore'))]);
+const app=A.initializeApp(CFG.firebase);fb={Au,F,app,auth:Au.getAuth(app),db:F.getFirestore(app)};
+Au.onAuthStateChanged(fb.auth,async x=>{user=x;prof={};allow=FREE;if(unNt){unNt();unNt=null}if(unMy){unMy();unMy=null}if(unPl){unPl();unPl=null}if(unAg){unAg();unAg=null}$('#my').innerHTML='';authUI();if(!x)return;
+F.setDoc(F.doc(fb.db,'agents',x.uid),{email:x.email.toLowerCase()},{merge:true}).catch(()=>{});
+unAg=F.onSnapshot(F.doc(fb.db,'agents',x.uid),g=>{prof=g.exists()?g.data():{};fillProf()},()=>{});
+unPl=F.onSnapshot(F.doc(fb.db,'plans',x.uid),p=>{const d=p.exists()?p.data():{},end=d.activated&&d.activated.toMillis?d.activated.toMillis()+30*864e5:0,on=Date.now()<end,tier=d.tier||'paid',planLimit=Number(d.limit),validPlan=tier==='starter'&&planLimit===10||tier==='pro'&&planLimit===15;allow=on&&validPlan?planLimit:FREE;$('#planStatus').textContent=on&&validPlan?`Current plan: ${tier.toUpperCase()} (${allow} live rooms) · until ${new Date(end).toLocaleDateString()}`:end?`Your ${tier.toUpperCase()} plan has expired or is invalid. Free plan: ${FREE} live rooms.`:`Current plan: Free (${FREE} live rooms)`;whoTxt()},()=>{});
+unNt=F.onSnapshot(F.query(F.collection(fb.db,'notices'),F.orderBy('createdAt','desc'),F.limit(3)),q=>notices(q.docs.map(d=>d.data())),()=>{});
+unMy=F.onSnapshot(F.query(F.collection(fb.db,'rooms'),F.where('uid','==',x.uid)),q=>myRooms(q.docs.map(d=>({id:d.id,...d.data()}))))});
+F.onSnapshot(F.query(F.collection(fb.db,'rooms'),F.orderBy('createdAt','desc'),F.limit(60)),s=>{rooms=s.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.status!=='rented');loaded=true;show()},()=>{loaded=true;show()})})();
 </script>
 </body>
 </html>
