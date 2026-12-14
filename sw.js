@@ -1,4 +1,4 @@
-const C='efiehub-v6',S=['./','./index.html'];
+const C='efiehub-v7',S=['./','./index.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(S)));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
@@ -11,7 +11,8 @@ firebase.initializeApp({
   apiKey: 'AIzaSyDOFi04PfQHfjNmPBtFS2PELDCP4HNAgtc',
   authDomain: 'efiehub-ef63a.firebaseapp.com',
   projectId: 'efiehub-ef63a',
-  appId: '1:211101336380:web:d967eb47f10f56a1ce1439'
+  appId: '1:211101336380:web:d967eb47f10f56a1ce1439',
+  messagingSenderId: '211101336380'
 });
 
 firebase.messaging().onBackgroundMessage(payload => {
