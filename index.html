@@ -155,6 +155,11 @@ dialog{border-radius:22px;box-shadow:0 24px 80px rgba(52,39,15,.2)}
 .dc h2{color:var(--ink)}
 .x{color:var(--mu)}
 form input,form select,form textarea{border:1px solid var(--ln);border-radius:11px;padding:12px}
+.pw-wrap{display:flex;align-items:center;border:1px solid var(--ln);border-radius:11px;background:#fff}
+.pw-wrap:focus-within{outline:3px solid var(--g);outline-offset:2px}
+.pw-wrap input{flex:1;min-width:0;border:0;background:transparent;outline:0}
+.pw-toggle{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:transparent;color:var(--mu);cursor:pointer}
+.pw-toggle svg{width:20px;height:20px}
 .note{background:var(--cr);color:var(--br);border-radius:13px}
 .tabs .on{background:var(--br);border-color:var(--br)}
 .mr{border-color:var(--ln);border-radius:13px}
@@ -243,7 +248,7 @@ header .w>div{gap:5px!important}
 <div id="off" hidden><h2>Agent accounts</h2><p>This demo is not connected to a database yet.</p><div class="note">Add your Firebase and Cloudinary keys at the top of the script in <b>index.html</b>, then agents can sign up and post rooms.</div></div>
 <div id="auth" hidden><h2>Agent account</h2><p>Log in or sign up to post rooms.</p>
 <div class="tabs"><button class="btn on" data-m="in">Log in</button><button class="btn" data-m="up">Sign up</button></div>
-<form id="af"><label id="nm" hidden>Full name<input name="name" autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password<input name="pw" type="password" minlength="6" required autocomplete="current-password"></label><p class="msg" id="am"></p><button class="btn dk" id="asub">Log in</button></form><button type="button" class="btn" id="fp" style="width:100%;margin-top:8px">Forgot password?</button></div>
+<form id="af"><label id="nm" hidden>Full name<input name="name" autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password<span class="pw-wrap"><input name="pw" type="password" minlength="6" required autocomplete="current-password"><button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password" aria-pressed="false"><svg id="pwShowIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg id="pwHideIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="m3 3 18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a14.8 14.8 0 0 1-3.1 3.8"/><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.7 10.7 0 0 0 4.1-.8"/></svg></button></span></label><p class="msg" id="am"></p><button class="btn dk" id="asub">Log in</button></form><button type="button" class="btn" id="fp" style="width:100%;margin-top:8px">Forgot password?</button></div>
 <div id="post" hidden><h2>Your agent account</h2><p id="who"></p>
 <div class="note" id="vb" hidden>Verify your email before posting. We sent a link to your inbox.<button type="button" class="btn dk" id="vr" style="margin-top:8px;width:100%">I've verified, continue</button><button type="button" class="btn" id="vs" style="margin-top:8px;width:100%">Resend email</button></div>
 <div class="note" id="nt" hidden></div>
@@ -252,7 +257,7 @@ header .w>div{gap:5px!important}
 <div id="my" data-vw="my" hidden></div>
 <div id="upg" data-vw="up" hidden>
 <p class="note" id="planStatus">Current plan: Free (1 live room)</p>
-<p class="note">Pay via Mobile Money or card on Paystack using <b id="payEmail">your Edanhub email</b>. Contact Edanhub after payment; your room limit changes once payment is verified.</p>
+<p class="note">Pay via Mobile Money or card on Paystack using <b id="payEmail">your Edanhub email</b>. Your plan or badge switches on automatically within a minute of payment. Not showing? Contact Edanhub.</p>
 <div class="plan-card"><div><span class="plan-badge">MOST POPULAR</span><b>Starter · 10 live rooms</b><small>GH₵ 50 / month · Ideal for active agents</small></div><a class="btn gd" id="linkStarter" target="_blank" rel="noopener">GH₵ 50</a></div>
 <div class="plan-card"><div><b>Pro · 15 live rooms</b><small>GH₵ 100 / month · Maximum room slots</small></div><a class="btn gd" id="linkPro" target="_blank" rel="noopener">GH₵ 100</a></div>
 <div class="plan-card" id="verBox"><div><b>Verified Agent Badge</b><small>GH₵ 20 one-time · Shows Verified on all rooms</small></div><a class="btn dk" id="linkVerified" target="_blank" rel="noopener">GH₵ 20</a></div>
@@ -341,7 +346,9 @@ function setTab(v){$$('[data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v
 function authUI(){$('#off').hidden=LIVE;$('#auth').hidden=!LIVE||!!user;$('#post').hidden=!user;if(user){$('#vb').hidden=user.emailVerified;$('#payEmail').textContent=user.email;fillProf()}}
 $('#agentBtn').onclick=()=>{authUI();$('#ag').showModal()};
 let mode='in';
-$$('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$('[data-m]').forEach(x=>x.classList.toggle('on',x===b));$('#nm').hidden=mode!=='up';$('#asub').textContent=mode==='up'?'Create account':'Log in';$('#am').textContent=''});
+function setPasswordVisible(visible){const input=$('#af').elements.pw;input.type=visible?'text':'password';$('#pwToggle').setAttribute('aria-label',visible?'Hide password':'Show password');$('#pwToggle').setAttribute('aria-pressed',String(visible));$('#pwShowIcon').hidden=visible;$('#pwHideIcon').hidden=!visible}
+$('#pwToggle').onclick=()=>setPasswordVisible($('#af').elements.pw.type==='password');
+$$('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$('[data-m]').forEach(x=>x.classList.toggle('on',x===b));$('#nm').hidden=mode!=='up';setPasswordVisible(false);$('#asub').textContent=mode==='up'?'Create account':'Log in';$('#am').textContent=''});
 $('#af').onsubmit=async e=>{e.preventDefault();const d=new FormData(e.target),m=$('#am');m.textContent='';
 try{const A=fb.Au;
 if(mode==='up'){
@@ -351,7 +358,7 @@ await fb.F.setDoc(fb.F.doc(fb.db,'agents',c.user.uid),{name:d.get('name')||'Agen
 A.sendEmailVerification(c.user).catch(()=>{});
 }
 else await A.signInWithEmailAndPassword(fb.auth,d.get('email'),d.get('pw'));
-e.target.reset()}catch(x){m.textContent=String(x.code||x.message).replace('auth/','').replace(/-/g,' ')}};
+e.target.reset();setPasswordVisible(false)}catch(x){m.textContent=String(x.code||x.message).replace('auth/','').replace(/-/g,' ')}};
 $('#out').onclick=()=>fb.Au.signOut(fb.auth);
 const dur=f=>new Promise((ok,no)=>{const v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=()=>{URL.revokeObjectURL(v.src);ok(v.duration)};v.onerror=()=>no(new Error('Could not read this video. Try another file.'));v.src=URL.createObjectURL(f)});
 async function up(f){const fd=new FormData();fd.append('file',f);fd.append('upload_preset',CFG.cloudinary.uploadPreset);
