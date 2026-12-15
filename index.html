@@ -241,7 +241,7 @@ header .w>div{gap:5px!important}
 <dialog id="alertDlg"><div class="dc">
 <button class="x" aria-label="Close" data-c="alertDlg">×</button><h2>Room alerts</h2><p>Get a notification when a matching room is listed. You can turn alerts off any time.</p>
 <label>Location<select id="alertArea"></select></label><label>Room type<select id="alertType"></select></label>
-<p class="msg" id="alertMsg"></p><button type="button" class="btn gd" id="alertToggle" style="width:100%">Enable alerts</button>
+<p class="msg" id="alertMsg"></p><button type="button" class="btn gd" id="alertToggle" style="width:100%">Enable alerts</button><button type="button" class="btn" id="alertLater" style="width:100%;margin-top:8px">Not now</button>
 </div></dialog>
 <dialog id="ag"><div class="dc">
 <button class="x" aria-label="Close" data-c="ag">×</button>
@@ -321,6 +321,14 @@ const j=await r.json();if(!r.ok)throw new Error(j.error||'Could not save your ro
 localStorage.setItem('roomAlertToken',token);b.textContent='Turn off alerts';m.className='msg ok';m.textContent='Alerts are on. We’ll notify you about matching rooms.'
 }catch(x){m.className='msg';m.textContent=x.message}finally{b.disabled=false}
 };
+$('#alertLater').onclick=()=>{try{localStorage.setItem('alertAsked','1')}catch(x){}$('#alertDlg').close()};
+(function firstRunAlerts(){try{
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(!LIVE||!standalone||!('Notification'in window)||!('serviceWorker'in navigator))return;
+if(localStorage.getItem('roomAlertToken')||localStorage.getItem('alertAsked')||Notification.permission==='denied')return;
+setTimeout(()=>{if($('#ag').open||$('#alertDlg').open)return;try{localStorage.setItem('alertAsked','1')}catch(x){}
+$('#alertArea').value='All';$('#alertType').value='';$('#alertToggle').textContent='Enable alerts';$('#alertDlg').showModal()},1500)
+}catch(x){}})();
 function card(r){
 const m=r.media?(r.mediaType==='video'?`<video src="${esc(r.media)}" controls playsinline preload="metadata"></video>`:`<img src="${esc(r.media)}" alt="${esc(r.type)} in ${esc(r.area)}" loading="lazy">`):`<div class="ph"><img src="icon-192.png" alt=""></div>`;
 const wa=String(r.whatsapp||r.phone||'').replace(/\D/g,'').replace(/^0/,'233');const am=(r.amenities||[]).map(x=>`<span>${esc(x)}</span>`).join('');
