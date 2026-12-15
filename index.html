@@ -180,8 +180,24 @@ h1{font-size:clamp(39px,10vw,51px);letter-spacing:-1.9px}
 .sr{grid-template-columns:1fr;gap:8px;padding:10px}
 .f{min-height:64px}
 .sr .btn{width:100%;min-height:53px}
-.chips{margin-top:17px}
-.chip{font-size:13px;padding:7px 12px}
+.chips{
+  margin:17px calc(-1 * clamp(18px,4vw,48px)) 0;
+  padding:4px clamp(18px,4vw,48px) 8px;
+  flex-wrap:nowrap;
+  overflow-x:auto;
+  overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;
+  scroll-snap-type:x proximity;
+  scrollbar-width:none;
+}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;
+  white-space:nowrap;
+  font-size:13px;
+  padding:8px 14px;
+  scroll-snap-align:start;
+}
 .hd{margin-top:43px}
 .hd h2{font-size:24px}
 #list{grid-template-columns:1fr;gap:16px}
