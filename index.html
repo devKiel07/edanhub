@@ -322,7 +322,7 @@ const AMEN=['Water','Prepaid electricity','WiFi','Parking','Air conditioning','F
 $('#ck').innerHTML=AMEN.map(x=>`<label><input type="checkbox" name="am" value="${x}">${x}</label>`).join('');
 const ph=CFG.owner.phone;$('#ctCall').href='tel:'+ph;$('#ctWa').href='https://wa.me/'+ph.replace(/\D/g,'').replace(/^0/,'233');$('#ctBtn').onclick=()=>$('#ct').showModal();$('#footerContactBtn').onclick=()=>$('#ct').showModal();
 $('#linkStarter').href=CFG.paystackLinks.starter;$('#linkPro').href=CFG.paystackLinks.pro;$('#linkVerified').href=CFG.paystackLinks.verified;
-$('#chips').innerHTML=["East Legon","Madina","Kasoa","Osu"].map(a=>`<button class="chip" data-a="${a}">${a}</button>`).join('');
+$('#chips').innerHTML=["East Legon","Madina","Kasoa","Tema"].map(a=>`<button class="chip" data-a="${a}">${a}</button>`).join('');
 $('#alertArea').innerHTML='<option value="All">All of Accra</option>'+AREAS.map(a=>`<option value="${a}">${a}</option>`).join('');
 $('#alertType').innerHTML=opts(TYPES,'Any room type');
 $('#notifyBtn').onclick=()=>{try{$('#alertArea').value=$('#a').value||'All';$('#alertType').value=$('#t').value;$('#alertToggle').textContent=localStorage.getItem('roomAlertToken')?'Turn off alerts':'Enable alerts'}catch(x){$('#alertMsg').textContent=x.message}$('#alertDlg').showModal()};
