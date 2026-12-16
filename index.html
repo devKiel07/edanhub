@@ -103,7 +103,7 @@ dialog[open]{animation:pop .25s ease}dialog[open]::backdrop{animation:fade .25s 
 /* Edanhub — modern property rental marketplace refresh */
 :root{--g:#e3b752;--br:#77520e;--ink:#34270f;--cr:#fbf7ec;--ln:#eadfc7;--mu:#75684f;--gd:#9a6b10}
 html{scroll-behavior:smooth}
-body{background:#fcfaf5;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;padding-bottom:88px}
+body{background:#fcfaf5;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;padding-bottom:88px;overflow-x:hidden}
 .w{max-width:1200px;padding-left:clamp(18px,4vw,48px);padding-right:clamp(18px,4vw,48px)}
 header{background:rgba(255,255,255,.96);border-bottom:1px solid var(--ln);backdrop-filter:blur(16px);box-shadow:0 2px 14px rgba(52,39,15,.045)}
 header .w{height:74px}
@@ -114,10 +114,14 @@ header .w{height:74px}
 .btn.gd{background:var(--g);border-color:var(--g);color:var(--ink)}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(119,82,14,.12)}
 header .btn{min-height:42px;padding:0 15px}
-main.w{position:relative;padding-top:48px}
-main.w:before{content:"FIND YOUR NEXT HOME IN GHANA";display:block;position:relative;z-index:1;color:var(--gd);font-size:11px;font-weight:800;letter-spacing:2px;margin:0 0 15px}
-main.w:after{content:"";position:absolute;z-index:0;top:0;left:50%;transform:translateX(-50%);width:100vw;height:485px;background:radial-gradient(ellipse at 88% 8%,rgba(227,183,82,.16),transparent 38%),linear-gradient(90deg,rgba(252,250,245,.96) 0%,rgba(252,250,245,.86) 45%,rgba(252,250,245,.52) 100%),url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85") center 48%/cover no-repeat;background-color:#fbf7ec;border-radius:0 0 30px 30px}
-main.w>*{position:relative;z-index:1}
+
+/* Hero: the background image lives on .hero, so it grows with the content */
+main.w{position:relative}
+.eyebrow{color:var(--gd);font-size:11px;font-weight:800;letter-spacing:2px;margin:0 0 15px}
+.hero{position:relative;z-index:1;padding:48px 0 36px}
+.hero:before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100vw;background:radial-gradient(ellipse at 88% 8%,rgba(227,183,82,.16),transparent 38%),linear-gradient(90deg,rgba(252,250,245,.96) 0%,rgba(252,250,245,.86) 45%,rgba(252,250,245,.52) 100%),url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85") center 48%/cover no-repeat;background-color:#fbf7ec;border-radius:0 0 30px 30px}
+@media(min-width:900px){.hero{padding-top:54px}}
+
 h1{color:var(--ink);font-size:clamp(42px,6.5vw,70px);line-height:1.02;letter-spacing:-2.8px;margin:0 0 18px;max-width:720px}
 h1 em{color:var(--gd);font-style:normal}
 .sub{color:var(--mu);font-size:17px;line-height:1.7;max-width:550px;margin:0 0 28px}
@@ -172,9 +176,9 @@ header .w{height:66px}
 #ctBtn{min-height:40px;padding:0 10px;font-size:13px;white-space:nowrap}
 #notifyBtn,#agentBtn{width:40px!important;height:40px;min-height:40px;padding:0}
 #notifyBtn .notify-label{display:none}
-main.w{padding-top:30px}
-main.w:before{font-size:10px;margin-bottom:13px}
-main.w:after{height:535px;border-radius:0 0 23px 23px;background:linear-gradient(180deg,rgba(252,250,245,.93) 0%,rgba(252,250,245,.82) 62%,rgba(252,250,245,.62) 100%),url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80") 58% center/cover no-repeat}
+.hero{padding:30px 0 28px}
+.eyebrow{font-size:10px;margin-bottom:13px}
+.hero:before{border-radius:0 0 23px 23px;background:linear-gradient(180deg,rgba(252,250,245,.93) 0%,rgba(252,250,245,.82) 62%,rgba(252,250,245,.62) 100%),url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80") 58% center/cover no-repeat}
 h1{font-size:clamp(39px,10vw,51px);letter-spacing:-1.9px}
 .sub{font-size:15px;line-height:1.65;max-width:420px}
 .sr{grid-template-columns:1fr;gap:8px;padding:10px}
@@ -223,7 +227,6 @@ footer.site-footer{margin-top:42px;padding:24px 20px;border-radius:20px}
 #notifyBtn,#agentBtn{width:36px!important;height:36px;min-height:36px}
 header .w>div{gap:5px!important}
 }
-@media(min-width:900px){main.w{padding-top:54px}}
 </style>
 </head>
 <body>
@@ -232,6 +235,8 @@ header .w>div{gap:5px!important}
 <div style="display:flex;gap:8px"><button class="btn" id="ctBtn">Contact us</button><button class="btn" id="notifyBtn" type="button" aria-label="Room alerts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span class="notify-label">Room alerts</span></button><button class="btn dk" id="agentBtn" aria-label="Agent account" style="position:relative;width:44px;padding:0;border-radius:50%"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span id="nb" hidden></span></button></div>
 </div></header>
 <main class="w">
+<section class="hero">
+<p class="eyebrow">FIND YOUR NEXT HOME IN GHANA</p>
 <h1>A place to call<br><em>home</em> is waiting.</h1>
 <p class="sub">Explore rooms and apartments across Accra. Compare prices, view photos and connect directly with agents.</p>
 <div class="sr">
@@ -240,6 +245,7 @@ header .w>div{gap:5px!important}
 <button class="btn gd" id="go">Search rooms</button>
 </div>
 <div class="chips" id="chips"></div>
+</section>
 <div class="hd"><h2>Available rooms</h2><span id="cnt"></span></div>
 <div id="list"></div>
 <footer class="site-footer">
@@ -316,7 +322,7 @@ const AMEN=['Water','Prepaid electricity','WiFi','Parking','Air conditioning','F
 $('#ck').innerHTML=AMEN.map(x=>`<label><input type="checkbox" name="am" value="${x}">${x}</label>`).join('');
 const ph=CFG.owner.phone;$('#ctCall').href='tel:'+ph;$('#ctWa').href='https://wa.me/'+ph.replace(/\D/g,'').replace(/^0/,'233');$('#ctBtn').onclick=()=>$('#ct').showModal();$('#footerContactBtn').onclick=()=>$('#ct').showModal();
 $('#linkStarter').href=CFG.paystackLinks.starter;$('#linkPro').href=CFG.paystackLinks.pro;$('#linkVerified').href=CFG.paystackLinks.verified;
-$('#chips').innerHTML=["East Legon","Madina","Kasoa","Osu","Tema"].map(a=>`<button class="chip" data-a="${a}">${a}</button>`).join('');
+$('#chips').innerHTML=["East Legon","Madina","Kasoa","Osu"].map(a=>`<button class="chip" data-a="${a}">${a}</button>`).join('');
 $('#alertArea').innerHTML='<option value="All">All of Accra</option>'+AREAS.map(a=>`<option value="${a}">${a}</option>`).join('');
 $('#alertType').innerHTML=opts(TYPES,'Any room type');
 $('#notifyBtn').onclick=()=>{try{$('#alertArea').value=$('#a').value||'All';$('#alertType').value=$('#t').value;$('#alertToggle').textContent=localStorage.getItem('roomAlertToken')?'Turn off alerts':'Enable alerts'}catch(x){$('#alertMsg').textContent=x.message}$('#alertDlg').showModal()};
