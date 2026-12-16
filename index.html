@@ -305,7 +305,7 @@ paystackLinks:{starter:"https://paystack.shop/pay/n8ol0jcgv5",pro:"https://payst
 owner:{phone:"0553916228"}
 };
 const LIVE=!CFG.firebase.apiKey.startsWith("YOUR");
-const AREAS=["East Legon","Madina","Kasoa","Osu","Tema","Dansoman","Lapaz","Spintex","Adenta","Achimota","Kasoa","Teshie","Haatso","Kanda"].filter((v,i,a)=>a.indexOf(v)===i).sort();
+const AREAS=["East Legon","Madina","Kasoa","Osu","Tema","Dansoman","Lapaz","Spintex","Adenta","Achimota","Kasoa","Teshie","Haatso","Kanda","Ablekuman","Pokuase"].filter((v,i,a)=>a.indexOf(v)===i).sort();
 const TYPES=["Single room","Chamber and hall","Self-contained","2-bedroom apartment","3-bedroom apartment","4-bedroom apartment"];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
