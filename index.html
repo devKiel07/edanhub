@@ -314,7 +314,7 @@ let rooms=!LIVE?[
 {type:"Self-contained",area:"Madina",price:900,agent:"Sample agent",phone:"0240000000",verified:true},
 {type:"Chamber and hall",area:"East Legon",price:1500,agent:"Sample agent",phone:"0240000000"},
 {type:"Single room",area:"Kasoa",price:600,agent:"Sample agent",phone:"0240000000"}]:[];
-const FREE=1;const rl=n=>n+(n===1?' live room':' live rooms');let fb={},user=null,prof={},unMy=null,unNt=null,unPl=null,unAg=null,allow=FREE,myLive=0,latest=0;
+const FREE=1;const rl=n=>n+(n===1?' live room':' live rooms');let fb={},fbReady=Promise.resolve(),user=null,prof={},unMy=null,unNt=null,unPl=null,unAg=null,allow=FREE,myLive=0,latest=0;
 const opts=(a,first)=>(first?`<option value="">${first}</option>`:'')+a.map(x=>`<option>${x}</option>`).join('');
 $('#a').innerHTML=opts(AREAS,'All of Accra');$('#t').innerHTML=opts(TYPES,'Any type');
 $('#pa').innerHTML=opts(AREAS);$('#pt').innerHTML=opts(TYPES);
@@ -386,16 +386,16 @@ let mode='in';
 function setPasswordVisible(visible){const input=$('#af').elements.pw;input.type=visible?'text':'password';$('#pwToggle').setAttribute('aria-label',visible?'Hide password':'Show password');$('#pwToggle').setAttribute('aria-pressed',String(visible));$('#pwShowIcon').hidden=visible;$('#pwHideIcon').hidden=!visible}
 $('#pwToggle').onclick=()=>setPasswordVisible($('#af').elements.pw.type==='password');
 $$('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$('[data-m]').forEach(x=>x.classList.toggle('on',x===b));$('#nm').hidden=mode!=='up';setPasswordVisible(false);$('#asub').textContent=mode==='up'?'Create account':'Log in';$('#am').textContent=''});
-$('#af').onsubmit=async e=>{e.preventDefault();const d=new FormData(e.target),m=$('#am');m.textContent='';
-try{const A=fb.Au;
-if(mode==='up'){
+$('#af').onsubmit=async e=>{e.preventDefault();const d=new FormData(e.target),m=$('#am'),submit=$('#asub'),submittedMode=mode;m.textContent='';submit.disabled=true;submit.textContent='Connecting…';
+try{await fbReady;const A=fb.Au;if(!A)throw new Error('Sign-in is not ready. Reload the app and try again.');
+if(submittedMode==='up'){
 const c=await A.createUserWithEmailAndPassword(fb.auth,d.get('email'),d.get('pw'));
 await A.updateProfile(c.user,{displayName:d.get('name')||'Agent'});
 await fb.F.setDoc(fb.F.doc(fb.db,'agents',c.user.uid),{name:d.get('name')||'Agent',email:c.user.email.toLowerCase(),verified:false},{merge:true});
 A.sendEmailVerification(c.user).catch(()=>{});
 }
 else await A.signInWithEmailAndPassword(fb.auth,d.get('email'),d.get('pw'));
-e.target.reset();setPasswordVisible(false)}catch(x){m.textContent=String(x.code||x.message).replace('auth/','').replace(/-/g,' ')}};
+e.target.reset();setPasswordVisible(false)}catch(x){m.textContent=String(x.code||x.message).replace('auth/','').replace(/-/g,' ')}finally{submit.disabled=false;submit.textContent=mode==='up'?'Create account':'Log in'}};
 $('#out').onclick=()=>fb.Au.signOut(fb.auth);
 const dur=f=>new Promise((ok,no)=>{const v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=()=>{URL.revokeObjectURL(v.src);ok(v.duration)};v.onerror=()=>no(new Error('Could not read this video. Try another file.'));v.src=URL.createObjectURL(f)});
 async function up(f){const fd=new FormData();fd.append('file',f);fd.append('upload_preset',CFG.cloudinary.uploadPreset);
@@ -423,10 +423,10 @@ $$('[data-v]').forEach(b=>b.onclick=()=>setTab(b.dataset.v));
 $('#prf').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),m=$('#rm');m.className='msg';m.textContent='';
 try{d.email=user.email.toLowerCase();await fb.F.setDoc(fb.F.doc(fb.db,'agents',user.uid),d,{merge:true});await fb.Au.updateProfile(user,{displayName:d.name||user.displayName});prof={...prof,...d};fillProf();m.className='msg ok';m.textContent='Profile saved'}catch(x){m.textContent=x.message}};
 $('#fp').onclick=async()=>{const m=$('#am'),em=$('#af').elements.email.value;m.className='msg';if(!em){m.textContent='Enter your email above first';return}
-try{await fb.Au.sendPasswordResetEmail(fb.auth,em);m.className='msg ok';m.textContent='Reset link sent. Check your inbox.'}catch(x){m.textContent=String(x.code||x.message).replace('auth/','').replace(/-/g,' ')}};
+try{await fbReady;await fb.Au.sendPasswordResetEmail(fb.auth,em);m.className='msg ok';m.textContent='Reset link sent. Check your inbox.'}catch(x){m.textContent=String(x.code||x.message).replace('auth/','').replace(/-/g,' ')}};
 $('#vs').onclick=()=>fb.Au.sendEmailVerification(user).then(()=>{$('#vs').textContent='Sent. Check your inbox'}).catch(()=>{$('#vs').textContent='Wait a minute, then retry'});
 $('#vr').onclick=async()=>{await user.reload();authUI()};
-(async()=>{authUI();if(!LIVE)return;
+fbReady=(async()=>{authUI();if(!LIVE)return;
 const V='10.12.2',u=n=>`https://www.gstatic.com/firebasejs/${V}/firebase-${n}.js`;
 const [A,Au,F]=await Promise.all([import(u('app')),import(u('auth')),import(u('firestore'))]);
 const app=A.initializeApp(CFG.firebase);fb={Au,F,app,auth:Au.getAuth(app),db:F.getFirestore(app)};
@@ -437,6 +437,7 @@ unPl=F.onSnapshot(F.doc(fb.db,'plans',x.uid),p=>{const d=p.exists()?p.data():{},
 unNt=F.onSnapshot(F.query(F.collection(fb.db,'notices'),F.orderBy('createdAt','desc'),F.limit(3)),q=>notices(q.docs.map(d=>d.data())),()=>{});
 unMy=F.onSnapshot(F.query(F.collection(fb.db,'rooms'),F.where('uid','==',x.uid)),q=>myRooms(q.docs.map(d=>({id:d.id,...d.data()}))))});
 F.onSnapshot(F.query(F.collection(fb.db,'rooms'),F.orderBy('createdAt','desc'),F.limit(60)),s=>{rooms=s.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.status!=='rented');loaded=true;show()},()=>{loaded=true;show()})})();
+fbReady.catch(x=>{console.error('Firebase initialization failed',x);$('#am').textContent='Sign-in service could not load. Check your connection and reload the app.'});
 </script>
 </body>
 </html>
