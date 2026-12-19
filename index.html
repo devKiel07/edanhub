@@ -378,7 +378,52 @@ $('#fab').onclick=()=>{os(/iPhone|iPad|iPod/.test(ua)?'ios':/Android/.test(ua)?'
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#fab').hidden=true;
 let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#inow').hidden=false});
 $('#inow').onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$('#inow').hidden=true};
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+// Register and actively check for service-worker updates.
+// Firestore requests remain live network requests; they are not cached by sw.js.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', async () => {
+    try {
+      const registration = await navigator.serviceWorker.register('./sw.js', {
+        updateViaCache: 'none'
+      });
+
+      // Check the deployed worker rather than waiting for the browser's
+      // periodic service-worker update interval.
+      await registration.update();
+
+      // If a new worker is waiting, activate it immediately.
+      if (registration.waiting && navigator.serviceWorker.controller) {
+        registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+      }
+
+      registration.addEventListener('updatefound', () => {
+        const installing = registration.installing;
+        if (!installing) return;
+
+        installing.addEventListener('statechange', () => {
+          if (
+            installing.state === 'installed' &&
+            navigator.serviceWorker.controller &&
+            registration.waiting
+          ) {
+            registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+          }
+        });
+      });
+
+      // Reload once when the new worker takes control so the installed
+      // app runs the newly deployed HTML and JavaScript.
+      let refreshed = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (refreshed) return;
+        refreshed = true;
+        window.location.reload();
+      });
+    } catch (error) {
+      console.warn('Service-worker registration/update failed:', error);
+    }
+  });
+}
 function setTab(v){$$('[data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===v));$$('[data-vw]').forEach(vw=>vw.hidden=vw.dataset.vw!==v)}
 function authUI(){$('#off').hidden=LIVE;$('#auth').hidden=!LIVE||!!user;$('#post').hidden=!user;if(user){$('#vb').hidden=user.emailVerified;$('#payEmail').textContent=user.email;fillProf()}}
 $('#agentBtn').onclick=()=>{authUI();$('#ag').showModal()};
