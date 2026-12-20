@@ -145,6 +145,7 @@ h1 em{color:var(--gd);font-style:normal}
 .pr small{font-size:12px;color:var(--mu)}
 .b h3{font-size:17px;color:var(--ink)}
 .loc,.ag{font-size:13px;color:var(--mu)}
+.vl{font-size:13px;font-weight:600;color:var(--br);text-decoration:underline}
 .vf{background:#f8edcf;color:var(--br);padding:3px 9px;border-radius:999px}
 .am{gap:6px;margin:7px 0}
 .am span{background:#fbf7ec;color:var(--br);border:1px solid #eadfc7;border-radius:999px;padding:4px 10px}
@@ -336,10 +337,11 @@ setTimeout(()=>{if($('#ag').open||$('#alertDlg').open)return;try{localStorage.se
 $('#alertArea').value='All';$('#alertType').value='';$('#alertToggle').textContent='Enable alerts';$('#alertDlg').showModal()},1500)
 }catch(x){}})();
 const opt=u=>String(u).includes('/upload/')?String(u).replace('/upload/','/upload/f_auto,q_auto,w_800/'):u;
+const poster=u=>String(u).includes('/video/upload/')?String(u).replace('/video/upload/','/video/upload/so_0,f_jpg,q_auto,w_800/').replace(/\.[a-z0-9]+(\?.*)?$/i,'.jpg'):'';
 function card(r){
-const m=r.media?(r.mediaType==='video'?`<video src="${esc(r.media)}" controls playsinline preload="metadata"></video>`:`<img src="${esc(opt(r.media))}" alt="${esc(r.type)} in ${esc(r.area)}" loading="lazy">`):`<div class="ph"><img src="icon-192.png" alt=""></div>`;
+const m=r.media?(r.mediaType==='video'?`<video src="${esc(r.media)}" poster="${esc(poster(r.media))}" controls playsinline preload="none" onerror="var v=this;if((v._t=(v._t||0)+1)<4)setTimeout(function(){v.load()},1500*v._t)"></video>`:`<img src="${esc(opt(r.media))}" alt="${esc(r.type)} in ${esc(r.area)}" loading="lazy">`):`<div class="ph"><img src="icon-192.png" alt=""></div>`;
 const wa=String(r.whatsapp||r.phone||'').replace(/\D/g,'').replace(/^0/,'233');const am=(r.amenities||[]).map(x=>`<span>${esc(x)}</span>`).join('');
-return `<article class="card"><div class="md">${m}<span class="av">Available</span></div><div class="b"><div class="pr">GH₵ ${Number(r.price).toLocaleString()} <small>/ month</small></div><h3>${esc(r.type)}</h3><p class="loc">${esc(r.area)}, Accra</p><div class="am">${am}</div><p class="ag">${esc(r.agent||'Agent')} ${r.verified?'<span class="vf">Verified</span>':''}</p><div class="act"><a class="btn" href="tel:${esc(r.phone)}">Call</a><a class="btn dk" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a></div></div></article>`}
+return `<article class="card"><div class="md">${m}<span class="av">Available</span></div><div class="b"><div class="pr">GH₵ ${Number(r.price).toLocaleString()} <small>/ month</small></div><h3>${esc(r.type)}</h3><p class="loc">${esc(r.area)}, Accra</p>${r.mediaType==='video'&&r.media?`<a class="vl" href="${esc(r.media)}" target="_blank" rel="noopener">Video not playing? Open it here</a>`:''}<div class="am">${am}</div><p class="ag">${esc(r.agent||'Agent')} ${r.verified?'<span class="vf">Verified</span>':''}</p><div class="act"><a class="btn" href="tel:${esc(r.phone)}">Call</a><a class="btn dk" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a></div></div></article>`}
 function show(){
 const a=$('#a').value,t=$('#t').value;
 const l=rooms.filter(r=>(!a||r.area===a)&&(!t||r.type===t));
