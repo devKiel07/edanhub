@@ -114,14 +114,11 @@ header .w{height:74px}
 .btn.gd{background:var(--g);border-color:var(--g);color:var(--ink)}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(119,82,14,.12)}
 header .btn{min-height:42px;padding:0 15px}
-
-/* Hero: the background image lives on .hero, so it grows with the content */
 main.w{position:relative}
 .eyebrow{color:var(--gd);font-size:11px;font-weight:800;letter-spacing:2px;margin:0 0 15px}
 .hero{position:relative;z-index:1;padding:48px 0 36px}
 .hero:before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100vw;background:radial-gradient(ellipse at 88% 8%,rgba(227,183,82,.16),transparent 38%),linear-gradient(90deg,rgba(252,250,245,.96) 0%,rgba(252,250,245,.86) 45%,rgba(252,250,245,.52) 100%),url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85") center 48%/cover no-repeat;background-color:#fbf7ec;border-radius:0 0 30px 30px}
 @media(min-width:900px){.hero{padding-top:54px}}
-
 h1{color:var(--ink);font-size:clamp(42px,6.5vw,70px);line-height:1.02;letter-spacing:-2.8px;margin:0 0 18px;max-width:720px}
 h1 em{color:var(--gd);font-style:normal}
 .sub{color:var(--mu);font-size:17px;line-height:1.7;max-width:550px;margin:0 0 28px}
@@ -184,29 +181,8 @@ h1{font-size:clamp(39px,10vw,51px);letter-spacing:-1.9px}
 .sr{grid-template-columns:1fr;gap:8px;padding:10px}
 .f{min-height:64px}
 .sr .btn{width:100%;min-height:53px}
-.chips{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:flex-start;
-  gap:8px;
-  width:100%;
-  min-width:0;
-  margin:17px 0 0;
-  padding:4px 0 8px;
-  overflow:visible;
-}
-.chip{
-  flex:0 1 auto;
-  max-width:100%;
-  min-height:40px;
-  white-space:normal;
-  overflow-wrap:anywhere;
-  text-align:center;
-  font-size:13px;
-  line-height:1.25;
-  padding:9px 13px;
-}
+.chips{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px;width:100%;min-width:0;margin:17px 0 0;padding:4px 0 8px;overflow:visible}
+.chip{flex:0 1 auto;max-width:100%;min-height:40px;white-space:normal;overflow-wrap:anywhere;text-align:center;font-size:13px;line-height:1.25;padding:9px 13px}
 .hd{margin-top:43px}
 .hd h2{font-size:24px}
 #list{grid-template-columns:1fr;gap:16px}
@@ -314,6 +290,7 @@ let rooms=!LIVE?[
 {type:"Self-contained",area:"Madina",price:900,agent:"Sample agent",phone:"0240000000",verified:true},
 {type:"Chamber and hall",area:"East Legon",price:1500,agent:"Sample agent",phone:"0240000000"},
 {type:"Single room",area:"Kasoa",price:600,agent:"Sample agent",phone:"0240000000"}]:[];
+try{const c=JSON.parse(localStorage.getItem('roomsCache')||'null');if(LIVE&&Array.isArray(c)&&c.length){rooms=c;loaded=true}}catch(x){}
 const FREE=1;const rl=n=>n+(n===1?' live room':' live rooms');let fb={},fbReady=Promise.resolve(),user=null,prof={},unMy=null,unNt=null,unPl=null,unAg=null,allow=FREE,myLive=0,latest=0;
 const opts=(a,first)=>(first?`<option value="">${first}</option>`:'')+a.map(x=>`<option>${x}</option>`).join('');
 $('#a').innerHTML=opts(AREAS,'All of Accra');$('#t').innerHTML=opts(TYPES,'Any type');
@@ -358,8 +335,9 @@ if(localStorage.getItem('roomAlertToken')||localStorage.getItem('alertAsked')||N
 setTimeout(()=>{if($('#ag').open||$('#alertDlg').open)return;try{localStorage.setItem('alertAsked','1')}catch(x){}
 $('#alertArea').value='All';$('#alertType').value='';$('#alertToggle').textContent='Enable alerts';$('#alertDlg').showModal()},1500)
 }catch(x){}})();
+const opt=u=>String(u).includes('/upload/')?String(u).replace('/upload/','/upload/f_auto,q_auto,w_800/'):u;
 function card(r){
-const m=r.media?(r.mediaType==='video'?`<video src="${esc(r.media)}" controls playsinline preload="metadata"></video>`:`<img src="${esc(r.media)}" alt="${esc(r.type)} in ${esc(r.area)}" loading="lazy">`):`<div class="ph"><img src="icon-192.png" alt=""></div>`;
+const m=r.media?(r.mediaType==='video'?`<video src="${esc(r.media)}" controls playsinline preload="metadata"></video>`:`<img src="${esc(opt(r.media))}" alt="${esc(r.type)} in ${esc(r.area)}" loading="lazy">`):`<div class="ph"><img src="icon-192.png" alt=""></div>`;
 const wa=String(r.whatsapp||r.phone||'').replace(/\D/g,'').replace(/^0/,'233');const am=(r.amenities||[]).map(x=>`<span>${esc(x)}</span>`).join('');
 return `<article class="card"><div class="md">${m}<span class="av">Available</span></div><div class="b"><div class="pr">GH₵ ${Number(r.price).toLocaleString()} <small>/ month</small></div><h3>${esc(r.type)}</h3><p class="loc">${esc(r.area)}, Accra</p><div class="am">${am}</div><p class="ag">${esc(r.agent||'Agent')} ${r.verified?'<span class="vf">Verified</span>':''}</p><div class="act"><a class="btn" href="tel:${esc(r.phone)}">Call</a><a class="btn dk" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a></div></div></article>`}
 function show(){
@@ -378,52 +356,7 @@ $('#fab').onclick=()=>{os(/iPhone|iPad|iPod/.test(ua)?'ios':/Android/.test(ua)?'
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#fab').hidden=true;
 let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#inow').hidden=false});
 $('#inow').onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$('#inow').hidden=true};
-// Register and actively check for service-worker updates.
-// Firestore requests remain live network requests; they are not cached by sw.js.
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', async () => {
-    try {
-      const registration = await navigator.serviceWorker.register('./sw.js', {
-        updateViaCache: 'none'
-      });
-
-      // Check the deployed worker rather than waiting for the browser's
-      // periodic service-worker update interval.
-      await registration.update();
-
-      // If a new worker is waiting, activate it immediately.
-      if (registration.waiting && navigator.serviceWorker.controller) {
-        registration.waiting.postMessage({ type: 'SKIP_WAITING' });
-      }
-
-      registration.addEventListener('updatefound', () => {
-        const installing = registration.installing;
-        if (!installing) return;
-
-        installing.addEventListener('statechange', () => {
-          if (
-            installing.state === 'installed' &&
-            navigator.serviceWorker.controller &&
-            registration.waiting
-          ) {
-            registration.waiting.postMessage({ type: 'SKIP_WAITING' });
-          }
-        });
-      });
-
-      // Reload once when the new worker takes control so the installed
-      // app runs the newly deployed HTML and JavaScript.
-      let refreshed = false;
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (refreshed) return;
-        refreshed = true;
-        window.location.reload();
-      });
-    } catch (error) {
-      console.warn('Service-worker registration/update failed:', error);
-    }
-  });
-}
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 function setTab(v){$$('[data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===v));$$('[data-vw]').forEach(vw=>vw.hidden=vw.dataset.vw!==v)}
 function authUI(){$('#off').hidden=LIVE;$('#auth').hidden=!LIVE||!!user;$('#post').hidden=!user;if(user){$('#vb').hidden=user.emailVerified;$('#payEmail').textContent=user.email;fillProf()}}
 $('#agentBtn').onclick=()=>{authUI();$('#ag').showModal()};
@@ -474,14 +407,14 @@ $('#vr').onclick=async()=>{await user.reload();authUI()};
 fbReady=(async()=>{authUI();if(!LIVE)return;
 const V='10.12.2',u=n=>`https://www.gstatic.com/firebasejs/${V}/firebase-${n}.js`;
 const [A,Au,F]=await Promise.all([import(u('app')),import(u('auth')),import(u('firestore'))]);
-const app=A.initializeApp(CFG.firebase);fb={Au,F,app,auth:Au.getAuth(app),db:F.getFirestore(app)};
+const app=A.initializeApp(CFG.firebase);fb={Au,F,app,auth:Au.getAuth(app),db:(()=>{try{return F.initializeFirestore(app,{experimentalAutoDetectLongPolling:true})}catch(e){return F.getFirestore(app)}})()};
 Au.onAuthStateChanged(fb.auth,async x=>{user=x;prof={};allow=FREE;if(unNt){unNt();unNt=null}if(unMy){unMy();unMy=null}if(unPl){unPl();unPl=null}if(unAg){unAg();unAg=null}$('#my').innerHTML='';authUI();if(!x)return;
 F.setDoc(F.doc(fb.db,'agents',x.uid),{email:x.email.toLowerCase()},{merge:true}).catch(()=>{});
 unAg=F.onSnapshot(F.doc(fb.db,'agents',x.uid),g=>{prof=g.exists()?g.data():{};fillProf()},()=>{});
 unPl=F.onSnapshot(F.doc(fb.db,'plans',x.uid),p=>{const d=p.exists()?p.data():{},end=d.activated&&d.activated.toMillis?d.activated.toMillis()+30*864e5:0,on=Date.now()<end,tier=d.tier||'paid',planLimit=Number(d.limit),validPlan=tier==='starter'&&planLimit===10||tier==='pro'&&planLimit===15;allow=on&&validPlan?planLimit:FREE;$('#planStatus').textContent=on&&validPlan?`Current plan: ${tier.toUpperCase()} (${rl(allow)}) · until ${new Date(end).toLocaleDateString()}`:end?`Your ${tier.toUpperCase()} plan has expired or is invalid. Free plan: ${rl(FREE)}.`:`Current plan: Free (${rl(FREE)})`;whoTxt()},()=>{});
 unNt=F.onSnapshot(F.query(F.collection(fb.db,'notices'),F.orderBy('createdAt','desc'),F.limit(3)),q=>notices(q.docs.map(d=>d.data())),()=>{});
 unMy=F.onSnapshot(F.query(F.collection(fb.db,'rooms'),F.where('uid','==',x.uid)),q=>myRooms(q.docs.map(d=>({id:d.id,...d.data()}))))});
-F.onSnapshot(F.query(F.collection(fb.db,'rooms'),F.orderBy('createdAt','desc'),F.limit(60)),s=>{rooms=s.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.status!=='rented');loaded=true;show()},()=>{loaded=true;show()})})();
+F.onSnapshot(F.query(F.collection(fb.db,'rooms'),F.orderBy('createdAt','desc'),F.limit(60)),s=>{rooms=s.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.status!=='rented');try{localStorage.setItem('roomsCache',JSON.stringify(rooms.slice(0,30).map(r=>({id:r.id,type:r.type,area:r.area,price:r.price,phone:r.phone,whatsapp:r.whatsapp,media:r.media,mediaType:r.mediaType,agent:r.agent,verified:r.verified,amenities:r.amenities}))))}catch(x){}loaded=true;show()},()=>{loaded=true;show()})})();
 fbReady.catch(x=>{console.error('Firebase initialization failed',x);$('#am').textContent='Sign-in service could not load. Check your connection and reload the app.'});
 </script>
 </body>
