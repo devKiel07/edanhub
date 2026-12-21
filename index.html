@@ -264,9 +264,9 @@ header .w>div{gap:5px!important}
 <div id="upg" data-vw="up" hidden>
 <p class="note" id="planStatus">Current plan: Free (1 live room)</p>
 <p class="note">Pay via Mobile Money or card on Paystack using <b id="payEmail">your Edanhub email</b>. Your plan or badge switches on automatically within a minute of payment. Not showing? Contact Edanhub.</p>
-<div class="plan-card"><div><span class="plan-badge">MOST POPULAR</span><b>Starter · 10 live rooms</b><small>GH₵ 50 / month · Ideal for active agents</small></div><a class="btn gd" id="linkStarter" target="_blank" rel="noopener">GH₵ 50</a></div>
-<div class="plan-card"><div><b>Pro · 15 live rooms</b><small>GH₵ 100 / month · Maximum room slots</small></div><a class="btn gd" id="linkPro" target="_blank" rel="noopener">GH₵ 100</a></div>
-<div class="plan-card" id="verBox"><div><b>Verified Agent Badge</b><small>GH₵ 20 one-time · Shows Verified on all rooms</small></div><a class="btn dk" id="linkVerified" target="_blank" rel="noopener">GH₵ 20</a></div>
+<div class="plan-card"><div><span class="plan-badge">MOST POPULAR</span><b>Starter · 10 live rooms</b><small>GH₵ 20 / month · Ideal for active agents</small></div><a class="btn gd" id="linkStarter" target="_blank" rel="noopener">GH₵ 20</a></div>
+<div class="plan-card"><div><b>Pro · 15 live rooms</b><small>GH₵ 30 / month · Maximum room slots</small></div><a class="btn gd" id="linkPro" target="_blank" rel="noopener">GH₵ 30</a></div>
+<div class="plan-card" id="verBox"><div><b>Verified Agent Badge</b><small>GH₵ 15 one-time · Shows Verified on all rooms</small></div><a class="btn dk" id="linkVerified" target="_blank" rel="noopener">GH₵ 15</a></div>
 <p class="note" id="verActive" hidden>✓ Your account has the <b>Verified Agent</b> badge.</p>
 </div>
 <form id="prf" data-vw="pr" hidden><label>Full name<input name="name"></label><label>Agency name (optional)<input name="agency"></label><label>Phone number<input name="phone" type="tel"></label><label>WhatsApp number<input name="whatsapp" type="tel"></label><p class="msg" id="rm"></p><button class="btn gd">Save profile</button></form>
@@ -341,7 +341,7 @@ const poster=u=>String(u).includes('/video/upload/')?String(u).replace('/video/u
 function card(r){
 const m=r.media?(r.mediaType==='video'?`<video src="${esc(r.media)}" poster="${esc(poster(r.media))}" controls playsinline preload="none" onerror="var v=this;if((v._t=(v._t||0)+1)<4)setTimeout(function(){v.load()},1500*v._t)"></video>`:`<img src="${esc(opt(r.media))}" alt="${esc(r.type)} in ${esc(r.area)}" loading="lazy">`):`<div class="ph"><img src="icon-192.png" alt=""></div>`;
 const wa=String(r.whatsapp||r.phone||'').replace(/\D/g,'').replace(/^0/,'233');const am=(r.amenities||[]).map(x=>`<span>${esc(x)}</span>`).join('');
-return `<article class="card"><div class="md">${m}<span class="av">Available</span></div><div class="b"><div class="pr">GH₵ ${Number(r.price).toLocaleString()} <small>/ month</small></div><h3>${esc(r.type)}</h3><p class="loc">${esc(r.area)}, Accra</p><div class="am">${am}</div><p class="ag">${esc(r.agent||'Agent')} ${r.verified?'<span class="vf">Verified</span>':''}</p><div class="act"><a class="btn" href="tel:${esc(r.phone)}">Call</a><a class="btn dk" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a></div></div></article>`}
+return `<article class="card"><div class="md">${m}<span class="av">Available</span></div><div class="b"><div class="pr">GH₵ ${Number(r.price).toLocaleString()} <small>/ month</small></div><h3>${esc(r.type)}</h3><p class="loc">${esc(r.area)}, Accra</p>${r.mediaType==='video'&&r.media?`<a class="vl" href="${esc(r.media)}" target="_blank" rel="noopener">Video not playing? Open it here</a>`:''}<div class="am">${am}</div><p class="ag">${esc(r.agent||'Agent')} ${r.verified?'<span class="vf">Verified</span>':''}</p><div class="act"><a class="btn" href="tel:${esc(r.phone)}">Call</a><a class="btn dk" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a></div></div></article>`}
 function show(){
 const a=$('#a').value,t=$('#t').value;
 const l=rooms.filter(r=>(!a||r.area===a)&&(!t||r.type===t));
